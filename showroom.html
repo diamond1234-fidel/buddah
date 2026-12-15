@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddah Showroom</title>
+  <meta name="description" content="A considered selection of phones, MacBooks and laptops. New and pre-owned. Exchange your current device.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/showroom.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#">B U D D A H</a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#collection">Collection</a>
+    <a href="#exchange">Exchange</a>
+    <a href="#care">Aftercare</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="bar__cta" data-wa="Hi Buddah, " href="#">Speak to us</a>
+</header>
+
+<main>
+  <section class="intro" aria-label="Introduction">
+    <p class="intro__eyebrow">Showroom</p>
+    <h1 class="intro__title">Fewer, better<br>devices.</h1>
+    <p class="intro__lede">A considered selection of iPhones, Android flagships, MacBooks and laptops. New, or pre-owned and checked by hand. Bring your current device and we'll take it in exchange.</p>
+    <a class="scrollcue" href="#features" aria-label="Scroll to featured devices"><span></span></a>
+  </section>
+
+  <div id="features" class="features" data-features></div>
+
+  <section id="collection" class="collection" aria-labelledby="col-h">
+    <header class="sec">
+      <p class="sec__eyebrow">The collection</p>
+      <h2 id="col-h" class="sec__title">Everything in the room</h2>
+    </header>
+    <div class="pills" role="group" aria-label="Filter" data-pills></div>
+    <ul class="list" data-list></ul>
+  </section>
+
+  <section id="exchange" class="exchange" aria-labelledby="ex-h">
+    <header class="sec">
+      <p class="sec__eyebrow">Exchange</p>
+      <h2 id="ex-h" class="sec__title">Your current device,<br>towards the next one.</h2>
+    </header>
+    <div class="ex">
+      <div class="ex__form">
+        <label class="line"><span>Your device</span><select data-x-model></select></label>
+        <label class="line"><span>Condition</span><select data-x-cond></select></label>
+        <label class="line"><span>Exchange for</span><select data-x-want></select></label>
+        <label class="check"><input type="checkbox" data-x-box> Original box and charger</label>
+      </div>
+      <div class="ex__result" aria-live="polite">
+        <div class="ex__row"><span data-x-want-name>New device</span><span data-x-want-price></span></div>
+        <div class="ex__row"><span>Your device, estimated</span><span data-x-val></span></div>
+        <div class="ex__row ex__row--total"><span data-x-k>Balance</span><span data-x-bal></span></div>
+        <button class="pill-btn" type="button" data-x-go>Arrange this exchange</button>
+        <p class="ex__fine">An estimate. We confirm in person after a short inspection. Please bring ID and sign out of iCloud or Google.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="care" class="care" aria-labelledby="care-h">
+    <header class="sec">
+      <p class="sec__eyebrow">Aftercare</p>
+      <h2 id="care-h" class="sec__title">Looked after,<br>after you leave.</h2>
+    </header>
+    <div class="care__grid">
+      <div data-if-warranty><h3><span data-warranty>3</span> months</h3><p>Warranty on every pre-owned device, for faults that appear on their own.</p></div>
+      <div><h3>Repairs, handled</h3><p>We work with a technician we trust. Leave it with us, we send you a price first, and you collect from us.</p><a class="textlink" data-wa="Hi Buddah, I need a repair. Device: , Problem: " href="#">Request a repair price</a></div>
+      <div><h3>Set up with you</h3><p>Ask and we will help move your contacts and photos across before you walk out.</p></div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit" aria-labelledby="visit-h">
+    <div>
+      <p class="sec__eyebrow">Visit</p>
+      <h2 id="visit-h" class="sec__title">By appointment<br>or walk in.</h2>
+      <p class="visit__status" data-open-status>Checking hours</p>
+    </div>
+    <div class="visit__info">
+      <address data-address></address>
+      <p><a class="textlink" data-maps href="#">Directions</a></p>
+      <p><a class="textlink" data-tel href="#"><span data-phone-display></span></a></p>
+      <table class="hours" data-hours></table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>B U D D A H</span>
+  <span>© <span data-year></span>. Brand names belong to their owners.</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/showroom.js"></script>
+</body>
+</html>

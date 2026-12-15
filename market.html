@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUDDAH | Buy. Sell. Swap.</title>
+  <meta name="description" content="Phones, laptops and accessories. Buy, sell or swap at Buddah.">
+  <meta name="theme-color" content="#ffe14d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="css/market.css">
+</head>
+<body>
+
+<div class="news" aria-hidden="true">
+  <div class="news__track">
+    <span>Swap your old phone today</span><b>★</b><span>Cash for old iPhones &amp; Androids</span><b>★</b><span>MacBooks in stock</span><b>★</b><span>Chargers · power banks · cases</span><b>★</b>
+    <span>Swap your old phone today</span><b>★</b><span>Cash for old iPhones &amp; Androids</span><b>★</b><span>MacBooks in stock</span><b>★</b><span>Chargers · power banks · cases</span><b>★</b>
+  </div>
+</div>
+
+<header class="mast">
+  <a class="stamp" href="#" aria-label="Buddah home">
+    <span class="stamp__name">BUDDAH</span>
+    <span class="stamp__sub">Phones · Laptops · Accessories</span>
+  </a>
+  <nav class="mast__nav" aria-label="Sections">
+    <a href="#rails">Shop</a>
+    <a href="#desk">Swap desk</a>
+    <a href="#find">Find us</a>
+  </nav>
+  <a class="wa-big" data-wa="Hi Buddah, " href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>WhatsApp us</span></a>
+</header>
+
+<section class="big3" aria-label="What we do">
+  <a class="big3__row big3__row--buy" href="#rails">
+    <span class="big3__word">BUY.</span>
+    <span class="big3__line">iPhones, Androids &amp; laptops<br><b data-min-phone>from ₦0</b></span>
+  </a>
+  <a class="big3__row big3__row--sell" href="#desk" data-desk-mode="sell">
+    <span class="big3__word">SELL.</span>
+    <span class="big3__line">Your old phone or laptop.<br><b>Cash, same visit.</b></span>
+  </a>
+  <a class="big3__row big3__row--swap" href="#desk" data-desk-mode="swap">
+    <span class="big3__word">SWAP.</span>
+    <span class="big3__line">Bring old. Leave with new.<br><b>Pay only the difference.</b></span>
+  </a>
+</section>
+
+<section id="rails" class="rails" aria-label="Shop"></section>
+
+<section id="desk" class="desk" aria-labelledby="desk-h">
+  <div class="desk__inner">
+    <h2 id="desk-h" class="desk__title">THE SWAP DESK</h2>
+    <p class="desk__sub">Three questions. One number. No wahala.</p>
+    <div class="desk__tabs" role="group" aria-label="Sell or swap">
+      <button type="button" data-mode="swap" aria-pressed="true">I want to swap</button>
+      <button type="button" data-mode="sell" aria-pressed="false">I just want cash</button>
+    </div>
+    <div class="desk__grid">
+      <label class="q"><span class="q__n">1</span><span class="q__t">What do you have?</span><select data-d-model></select></label>
+      <label class="q"><span class="q__n">2</span><span class="q__t">What condition?</span><select data-d-cond></select></label>
+      <label class="q" data-d-want-wrap><span class="q__n">3</span><span class="q__t">What do you want?</span><select data-d-want></select></label>
+    </div>
+    <div class="desk__answer" aria-live="polite">
+      <span class="desk__k" data-d-k>You add about</span>
+      <strong class="desk__num" data-d-num>₦0</strong>
+      <span class="desk__note" data-d-note></span>
+    </div>
+    <button class="desk__go" type="button" data-d-go>Send this to Buddah on WhatsApp →</button>
+    <p class="desk__fine">Rough guide. Final price after we see the device. Bring ID, and sign out of iCloud or Google first.</p>
+  </div>
+</section>
+
+<section class="fix" aria-label="Repairs">
+  <p class="fix__big">PHONE BROKEN?</p>
+  <p class="fix__small">We don't fix it ourselves. We hand it to a technician we trust, send you the price first, and you collect from us.</p>
+  <a class="fix__btn" data-wa="Hi Buddah, my device needs repair. Can you get me a price? Device: , Problem: " href="#">Get a repair price</a>
+</section>
+
+<section id="find" class="find" aria-labelledby="find-h">
+  <div class="find__card">
+    <h2 id="find-h">FIND US</h2>
+    <p class="find__open" data-open-status>Checking hours</p>
+    <address data-address></address>
+    <div class="find__btns">
+      <a data-maps href="#">Directions</a>
+      <a data-tel href="#">Call <span data-phone-display></span></a>
+    </div>
+  </div>
+  <table class="find__hours" data-hours></table>
+</section>
+
+<footer class="foot">
+  <span>BUDDAH © <span data-year></span></span>
+  <span>Brand names belong to their owners.</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/market.js"></script>
+</body>
+</html>

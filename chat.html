@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Buddah | Talk to the shop</title>
+  <meta name="description" content="Buy, sell or swap phones and laptops with Buddah. Tap through a quick chat and we'll take it from there.">
+  <meta name="theme-color" content="#10302b">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+<div class="layout">
+  <aside class="side">
+    <div class="side__brand">
+      <span class="avatar avatar--lg" aria-hidden="true">B</span>
+      <span class="side__name">buddah</span>
+    </div>
+    <h1 class="side__title">Skip the scrolling.<br><em>Just ask.</em></h1>
+    <p class="side__lede">Phones, MacBooks, laptops and accessories. Buy, sell or swap. Tap through a few questions and we'll pass you straight to the shop on WhatsApp.</p>
+    <ul class="side__facts">
+      <li><span class="dot" data-open-dot></span><span data-open-status>Checking hours</span></li>
+      <li><span data-address-line></span></li>
+      <li><a data-tel href="#"><span data-phone-display></span></a></li>
+    </ul>
+  </aside>
+
+  <main class="chat" aria-label="Chat with Buddah">
+    <header class="chat__head">
+      <span class="avatar" aria-hidden="true">B</span>
+      <div class="chat__who">
+        <strong>Buddah</strong>
+        <span data-open-status>Checking hours</span>
+      </div>
+      <button class="chat__restart" type="button" data-restart aria-label="Start over">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <div class="chat__log" data-log role="log" aria-live="polite"></div>
+
+    <div class="chat__chips" data-chips></div>
+
+    <form class="chat__input" data-form>
+      <label class="sr" for="msg">Type a message to the shop</label>
+      <input id="msg" type="text" placeholder="Or type anything, it goes to the shop on WhatsApp" autocomplete="off" data-input>
+      <button type="submit" aria-label="Send on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7-7-1Z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/core.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddah | Pick a design</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #1a1a1c; --card: #242427; --fg: #f3f2ef; --dim: #9a9993; --line: #34343a; --pick: #ff5a1f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+    header { max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 12px; }
+    header p { color: var(--dim); max-width: 46em; margin: 0; font-size: 17px; }
+    .grid { max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
+    .card:hover { transform: translateY(-4px); border-color: #55555c; }
+    .shot { position: relative; aspect-ratio: 1366 / 860; overflow: hidden; background: #000; border-bottom: 1px solid var(--line); }
+    .shot iframe { position: absolute; top: 0; left: 0; width: 1366px; height: 860px; border: 0; transform-origin: 0 0; pointer-events: none; }
+    .shot a { position: absolute; inset: 0; }
+    .info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .num { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pick); font-weight: 700; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+    .info p { margin: 0; color: var(--dim); font-size: 15px; }
+    .best { font-size: 14px; color: var(--fg) !important; }
+    .btns { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
+    .btns a { flex: 1; text-align: center; text-decoration: none; padding: 11px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+    .open { background: var(--fg); color: #111; }
+    .open:hover { background: #fff; }
+    .mob { border: 1px solid var(--line); color: var(--fg); }
+    .mob:hover { background: #2e2e32; }
+    footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; color: var(--dim); font-size: 14px; }
+    code { background: #2e2e32; padding: 2px 6px; border-radius: 5px; color: var(--fg); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Buddah: pick a design</h1>
+    <p>Five complete websites for the same shop. Each one has its own layout, wording and look. They all share the same WhatsApp number, products and prices from <code>js/data.js</code>, so editing that file updates all five. Open each one, try it on your phone, then pick your favourite.</p>
+  </header>
+
+  <main class="grid" data-grid></main>
+
+  <footer>
+    <p>To use one as the real website: rename that file to <code>index.html</code> (and delete this page), then upload the whole folder. The README has the details.</p>
+  </footer>
+
+  <script>
+    const designs = [
+      { file: "counter.html", name: "Counter", what: "Full online shop. Warm paper, orange and a green repair-mat look. Basket, product pop-ups, sell & swap calculator, repair requests, and three colour themes.", best: "Best for: selling a lot online with a proper basket." },
+      { file: "plain.html", name: "Plain", what: "A calm, one-column page about the business. Serif type, no pictures. What we do, what we stock, a short price list, how swapping works, and where to find us.", best: "Best for: a simple, trustworthy business page." },
+      { file: "market.html", name: "Market", what: "Loud and bold like a shop flyer. Giant BUY. SELL. SWAP., price-tag cards that scroll sideways, each with its own WhatsApp button, and a Swap Desk.", best: "Best for: standing out and quick WhatsApp sales." },
+      { file: "showroom.html", name: "Showroom", what: "Dark and premium. One featured device per screen with colour picker, a clean list of everything in stock, and an exchange calculator.", best: "Best for: high-end phones and MacBooks." },
+      { file: "chat.html", name: "Chat", what: "The whole site is a conversation. Customers tap answers to buy, sell, swap, find accessories or ask about repairs, and it ends on WhatsApp.", best: "Best for: customers who'd rather just ask." }
+    ];
+    const grid = document.querySelector("[data-grid]");
+    grid.innerHTML = designs.map((d, i) => `
+      <article class="card">
+        <div class="shot"><iframe src="${d.file}" title="Preview of the ${d.name} design" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><a href="${d.file}" aria-label="Open ${d.name}"></a></div>
+        <div class="info">
+          <span class="num">Design ${i + 1}</span>
+          <h2>${d.name}</h2>
+          <p>${d.what}</p>
+          <p class="best">${d.best}</p>
+          <div class="btns"><a class="open" href="${d.file}">Open full site</a><a class="mob" href="${d.file}" target="_blank" rel="noopener">New tab</a></div>
+        </div>
+      </article>`).join("");
+    // scale each 1366px-wide preview down to fit its card
+    const fit = () => document.querySelectorAll(".shot").forEach(s => { s.querySelector("iframe").style.transform = `scale(${s.clientWidth / 1366})`; });
+    addEventListener("resize", fit); fit();
+  </script>
+</body>
+</html>

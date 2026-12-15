@@ -1,0 +1,84 @@
+/* BUDDAH: Plain. One column, serif, nothing extra. */
+:root {
+  --bg: #fbfaf6;
+  --text: #1b1a17;
+  --soft: #6e6a61;
+  --rule: #e2ded3;
+  --accent: #1f5135;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "Instrument Serif", "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--serif); font-size: 19px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.top, main, .foot { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-top: 32px; padding-bottom: 32px; }
+.name { font-family: var(--display); font-size: 32px; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 16px; }
+.top nav a { color: var(--soft); text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+
+.opening { padding: 56px 0 40px; border-top: 1px solid var(--text); }
+.kicker { font-size: 15px; color: var(--soft); margin: 0 0 22px; font-style: italic; }
+[data-open-status]::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #b9442c; margin-right: 8px; vertical-align: 2px; }
+[data-open-status].is-open::before { background: #2e8b57; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 7vw, 60px); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 28px; }
+.lede { font-size: 21px; margin: 0 0 30px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; }
+.btn {
+  display: inline-block; background: var(--text); color: var(--bg); text-decoration: none;
+  padding: 12px 22px; border-radius: 3px; font-size: 17px;
+}
+.btn:hover { background: var(--accent); }
+.link { font-size: 17px; }
+
+section { padding: 44px 0; border-top: 1px solid var(--rule); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 34px; margin: 0 0 20px; letter-spacing: -0.01em; }
+.num { color: var(--soft); font-size: 22px; margin-right: 10px; font-style: italic; }
+p { margin: 0 0 16px; }
+.aside { font-style: italic; color: var(--soft); font-size: 17px; }
+
+.services { margin: 0; }
+.services div { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px dotted var(--rule); }
+.services div:last-child { border-bottom: 0; }
+.services dt { font-family: var(--display); font-size: 25px; line-height: 1.3; }
+.services dd { margin: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.prices { margin: 10px 0 22px; }
+.prices td { padding: 7px 0; border-bottom: 1px dotted var(--rule); }
+.prices .group th { text-align: left; font-family: var(--display); font-weight: 400; font-size: 22px; padding: 22px 0 6px; border-bottom: 1px solid var(--text); }
+.prices tbody:first-child .group th { padding-top: 4px; }
+.prices .cond { color: var(--soft); font-style: italic; font-size: 15px; width: 110px; }
+.prices .amt { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.steps { padding-left: 22px; margin: 0 0 18px; }
+.steps li { padding-left: 8px; margin-bottom: 8px; }
+.steps li::marker { font-family: var(--display); font-size: 22px; color: var(--soft); }
+
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+address { font-style: normal; margin-bottom: 12px; }
+.hours td { padding: 5px 0; font-size: 16px; border-bottom: 1px dotted var(--rule); }
+.hours td:last-child { text-align: right; }
+.hours .is-today td { font-weight: 500; }
+.hours .is-today td:first-child::after { content: " (today)"; font-style: italic; color: var(--soft); font-weight: 400; }
+.hours .is-closed td:last-child { color: var(--soft); font-style: italic; }
+
+.foot { padding-top: 36px; padding-bottom: 56px; border-top: 1px solid var(--text); font-size: 16px; color: var(--soft); }
+.foot .small { font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .services div { grid-template-columns: 1fr; gap: 2px; }
+  .visit { grid-template-columns: 1fr; }
+  .prices .cond { width: auto; padding-right: 10px; }
+}

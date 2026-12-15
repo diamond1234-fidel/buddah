@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddah | Phones, laptops and accessories</title>
+  <meta name="description" content="Buddah buys, sells and swaps phones and laptops, and sells the accessories that go with them.">
+  <meta name="theme-color" content="#fbfaf6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="css/plain.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#">Buddah</a>
+  <nav aria-label="Sections">
+    <a href="#what">What we do</a>
+    <a href="#prices">Prices</a>
+    <a href="#swap">Swapping</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main>
+  <section class="opening">
+    <p class="kicker"><span data-open-status>Checking hours</span></p>
+    <h1>Buddah is a phone and laptop shop. We buy, we sell, and we swap.</h1>
+    <p class="lede">New and pre-owned iPhones, Android phones, MacBooks and laptops, and the chargers, power banks and cases that go with them. If you have a device you no longer use, we will buy it from you or put its value towards something better.</p>
+    <p class="actions">
+      <a class="btn" data-wa="Hi Buddah, " href="#">Message us on WhatsApp</a>
+      <a class="link" data-tel href="#">or call <span data-phone-display></span></a>
+    </p>
+  </section>
+
+  <section id="what">
+    <h2><span class="num">I.</span> What we do</h2>
+    <dl class="services">
+      <div><dt>Buy</dt><dd>Phones and laptops, brand new in the box or pre-owned and checked. Every pre-owned device is wiped, signed out of its old account and unlocked.</dd></div>
+      <div><dt>Sell</dt><dd>Bring us the phone or laptop you no longer need. We look it over, make you an offer, and pay you on the spot if you accept.</dd></div>
+      <div><dt>Swap</dt><dd>Trade your current device towards a newer one. We value yours, take it off the price, and you pay the difference.</dd></div>
+      <div><dt>Accessories</dt><dd>Chargers, cables, power banks, cases, screen protectors, earbuds and laptop sleeves. The everyday things, chosen so they last.</dd></div>
+      <div><dt>Repairs</dt><dd>We don't repair devices ourselves. We work with a technician we trust, get you a price first, and you collect from us.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2><span class="num">II.</span> What we stock</h2>
+    <p>On the phone side: Apple iPhone from the 11 up to the latest, Samsung Galaxy S and A series, Google Pixel, Xiaomi and Redmi, OnePlus, and most other Android brands on request.</p>
+    <p>On the computer side: MacBook Air and MacBook Pro, and Windows laptops from Dell, HP and Lenovo, for school, office and creative work.</p>
+    <p class="aside">If you don't see what you want below, ask. We can usually find it.</p>
+  </section>
+
+  <section id="prices">
+    <h2><span class="num">III.</span> A few prices</h2>
+    <p>These are today's starting prices. Stock moves quickly, so message us to check before you come in.</p>
+    <table class="prices" data-prices></table>
+    <p class="aside"><a data-wa="Hi Buddah, can you send me your full price list?" href="#">Ask for the full price list</a></p>
+  </section>
+
+  <section id="swap">
+    <h2><span class="num">IV.</span> How swapping works</h2>
+    <ol class="steps">
+      <li>Tell us what you have and what you want, on WhatsApp or at the counter.</li>
+      <li>Bring your device in, signed out of iCloud or Google, with your ID.</li>
+      <li>We check it over and tell you what it's worth.</li>
+      <li>That amount comes off the price of the new one. You pay the rest.</li>
+    </ol>
+    <p class="aside">Selling outright works the same way, minus the last step.</p>
+  </section>
+
+  <section id="visit">
+    <h2><span class="num">V.</span> Visit</h2>
+    <div class="visit">
+      <div>
+        <address data-address></address>
+        <p><a data-maps href="#">Get directions</a></p>
+        <p>Phone: <a data-tel href="#"><span data-phone-display></span></a><br>
+           WhatsApp: <a data-wa="Hi Buddah, " href="#"><span data-phone-display></span></a><br>
+           Email: <a data-email href="#"></a></p>
+      </div>
+      <table class="hours" data-hours></table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Buddah. Phones, laptops and accessories. © <span data-year></span></p>
+  <p class="small">Brand names belong to their owners and are used only to describe what we sell.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+  (function () {
+    const B = window.Buddah;
+    B.fillCommon();
+    // a short price list: cheapest in-stock few from each main group
+    const groups = [["phones", "Phones"], ["laptops", "Laptops"], ["charging", "Chargers & power"], ["cases", "Cases"]];
+    const rows = groups.map(([cat, label]) => {
+      const items = B.D.products.filter(p => p.category === cat && p.stock > 0).sort((a, b) => b.price - a.price).slice(0, cat === "phones" ? 6 : 4);
+      return `<tbody><tr class="group"><th colspan="3">${label}</th></tr>` + items.map(p =>
+        `<tr><td>${B.esc(p.name)}</td><td class="cond">${p.condition === "pre-owned" ? "Pre-owned" : "New"}</td><td class="amt">${B.fromPrice(p) ? "from " : ""}${B.money(p.price)}</td></tr>`).join("") + `</tbody>`;
+    }).join("");
+    document.querySelector("[data-prices]").innerHTML = rows;
+  })();
+</script>
+</body>
+</html>
