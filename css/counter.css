@@ -950,3 +950,31 @@ body { transition: background-color .5s var(--soft), color .5s var(--soft); }
 @media (prefers-reduced-motion: reduce) {
   .pd.is-closing, .pd.is-closing::backdrop, .pd[open]::backdrop { animation: none; }
 }
+/* ==========================================================================
+   Logo (black artwork on transparent; turns white on dark backgrounds)
+   ========================================================================== */
+.brand__mark { width: auto; height: 36px; transition: transform .6s var(--spring); }
+.brand:hover .brand__mark { transform: translateY(-1px) scale(1.04); }
+[data-mode="dark"] .logo-img { filter: invert(1); }
+.foot .logo-img { filter: invert(1); }
+.foot__cols { grid-template-columns: 1.1fr repeat(4, 1fr); }
+.foot__logo { width: auto; height: clamp(110px, 12vw, 160px); }
+@media (max-width: 900px) {
+  .foot__cols { grid-template-columns: 1fr 1fr; }
+  .foot__brand { grid-column: 1 / -1; margin-bottom: 8px; }
+  .foot__logo { height: 120px; }
+}
+@media (max-width: 389px) { .foot__cols { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .brand__mark { height: 32px; } }
+
+/* the sliding words: upright, not italic */
+.ticker__track span { font-style: normal; letter-spacing: -0.015em; }
+/* top strip: no opening-hours status, just the tagline and phone */
+.strip__inner { justify-content: space-between; }
+.strip__mid { color: #fff; }
+@media (max-width: 900px) {
+  .strip__mid { display: inline; }
+}
+@media (max-width: 640px) {
+  .strip__inner { justify-content: center; }
+}

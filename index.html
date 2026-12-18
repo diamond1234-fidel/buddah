@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)">
   <!-- light / dark before first paint: "auto" follows the device setting -->
   <script>(function(){try{var m=localStorage.getItem("buddah.mode")||"auto";var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.mode=d?"dark":"light";document.documentElement.dataset.modePref=m}catch(e){}})();</script>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta property="og:title" content="Buddah | Buy, sell & swap">
   <meta property="og:description" content="iPhones, Android, MacBooks, laptops and accessories. New & pre-owned.">
   <meta property="og:type" content="website">
@@ -18,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="css/counter.css?v=2026121804">
+  <link rel="stylesheet" href="css/counter.css?v=2026121806">
 </head>
 <body>
 
@@ -51,7 +52,6 @@
 <!-- ======================= STATUS STRIP ======================= -->
 <div class="strip" role="note">
   <div class="wrap strip__inner">
-    <span class="status" data-status><span class="status__dot"></span><span data-status-text>Checking hours</span></span>
     <span class="strip__mid">Buy · Sell · Swap</span>
     <a class="strip__call" data-tel href="#visit"><span data-phone-display>Call</span></a>
   </div>
@@ -61,12 +61,7 @@
 <header class="head" data-head>
   <div class="wrap head__inner">
     <a class="brand" href="#top" aria-label="Buddah home">
-      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="0" y="0" width="40" height="40" rx="10" fill="currentColor"/>
-        <path d="M14 8.5v23" stroke="var(--paper)" stroke-width="4" stroke-linecap="round"/>
-        <rect x="14" y="17" width="13.5" height="14.5" rx="6.5" fill="none" stroke="var(--paper)" stroke-width="4"/>
-        <circle cx="24.5" cy="10.5" r="2.3" fill="var(--paper)"/>
-      </svg>
+      <img class="brand__mark logo-img" src="assets/logo-mark.png" alt="" width="698" height="832">
       <span class="brand__word">buddah</span>
     </a>
 
@@ -421,6 +416,9 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot__cols">
+      <div class="foot__brand">
+        <img class="foot__logo logo-img" src="assets/logo.png" alt="Buddha Plug logo" width="715" height="1184">
+      </div>
       <div>
         <p class="foot__k">Shop</p>
         <a href="#shop">Phones</a><a href="#shop">Laptops &amp; MacBooks</a><a href="#shop">Accessories</a>
@@ -535,8 +533,8 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/data.js?v=2026121804"></script>
-<script src="js/art.js?v=2026121804"></script>
-<script src="js/counter.js?v=2026121804"></script>
+<script src="js/data.js?v=2026121806"></script>
+<script src="js/art.js?v=2026121806"></script>
+<script src="js/counter.js?v=2026121806"></script>
 </body>
 </html>
