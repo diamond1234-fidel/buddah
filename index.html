@@ -1,74 +1,542 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="counter">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buddah | Pick a design</title>
-  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buddah | Buy, sell &amp; swap phones, laptops &amp; accessories</title>
+  <meta name="description" content="Buddah buys, sells and swaps iPhones, Android phones, MacBooks and laptops, new and pre-owned, plus chargers, power banks, cases and more. Every price on the site.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)">
+  <!-- light / dark before first paint: "auto" follows the device setting -->
+  <script>(function(){try{var m=localStorage.getItem("buddah.mode")||"auto";var d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.mode=d?"dark":"light";document.documentElement.dataset.modePref=m}catch(e){}})();</script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root { --bg: #1a1a1c; --card: #242427; --fg: #f3f2ef; --dim: #9a9993; --line: #34343a; --pick: #ff5a1f; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-    header { max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px; }
-    h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 12px; }
-    header p { color: var(--dim); max-width: 46em; margin: 0; font-size: 17px; }
-    .grid { max-width: 1240px; margin: 0 auto; padding: 24px 24px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 22px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s; }
-    .card:hover { transform: translateY(-4px); border-color: #55555c; }
-    .shot { position: relative; aspect-ratio: 1366 / 860; overflow: hidden; background: #000; border-bottom: 1px solid var(--line); }
-    .shot iframe { position: absolute; top: 0; left: 0; width: 1366px; height: 860px; border: 0; transform-origin: 0 0; pointer-events: none; }
-    .shot a { position: absolute; inset: 0; }
-    .info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .num { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pick); font-weight: 700; }
-    h2 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
-    .info p { margin: 0; color: var(--dim); font-size: 15px; }
-    .best { font-size: 14px; color: var(--fg) !important; }
-    .btns { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
-    .btns a { flex: 1; text-align: center; text-decoration: none; padding: 11px; border-radius: 10px; font-weight: 600; font-size: 15px; }
-    .open { background: var(--fg); color: #111; }
-    .open:hover { background: #fff; }
-    .mob { border: 1px solid var(--line); color: var(--fg); }
-    .mob:hover { background: #2e2e32; }
-    footer { max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; color: var(--dim); font-size: 14px; }
-    code { background: #2e2e32; padding: 2px 6px; border-radius: 5px; color: var(--fg); }
-  </style>
+  <meta property="og:title" content="Buddah | Buy, sell & swap">
+  <meta property="og:description" content="iPhones, Android, MacBooks, laptops and accessories. New & pre-owned.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/counter.css?v=2026121804">
 </head>
 <body>
-  <header>
-    <h1>Buddah: pick a design</h1>
-    <p>Five complete websites for the same shop. Each one has its own layout, wording and look. They all share the same WhatsApp number, products and prices from <code>js/data.js</code>, so editing that file updates all five. Open each one, try it on your phone, then pick your favourite.</p>
+
+<!-- ======================= ICON SPRITE ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5V6l9-2v11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= STATUS STRIP ======================= -->
+<div class="strip" role="note">
+  <div class="wrap strip__inner">
+    <span class="status" data-status><span class="status__dot"></span><span data-status-text>Checking hours</span></span>
+    <span class="strip__mid">Buy · Sell · Swap</span>
+    <a class="strip__call" data-tel href="#visit"><span data-phone-display>Call</span></a>
+  </div>
+</div>
+
+<!-- ======================= HEADER ======================= -->
+<header class="head" data-head>
+  <div class="wrap head__inner">
+    <a class="brand" href="#top" aria-label="Buddah home">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="0" y="0" width="40" height="40" rx="10" fill="currentColor"/>
+        <path d="M14 8.5v23" stroke="var(--paper)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="14" y="17" width="13.5" height="14.5" rx="6.5" fill="none" stroke="var(--paper)" stroke-width="4"/>
+        <circle cx="24.5" cy="10.5" r="2.3" fill="var(--paper)"/>
+      </svg>
+      <span class="brand__word">buddah</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop"><sup>01</sup>Shop</a>
+      <a href="#swap"><sup>02</sup>Sell &amp; Swap</a>
+      <a href="#repairs"><sup>03</sup>Repairs</a>
+      <a href="#visit"><sup>04</sup>Visit</a>
+      <a href="#faq"><sup>05</sup>FAQ</a>
+    </nav>
+
+    <div class="head__actions">
+      <button class="iconbtn modebtn" type="button" data-mode-btn aria-label="Appearance: automatic" title="Appearance">
+        <svg class="ic"><use href="#i-auto"/></svg>
+      </button>
+      <button class="cartbtn" type="button" data-open-cart aria-label="Open basket">
+        <span class="cartbtn__label">Bag</span>
+        <span class="cartbtn__count" data-cart-count aria-live="polite">0</span>
+      </button>
+      <button class="iconbtn menubtn" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg class="ic"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__head">
+      <div class="hero__copy">
+        <p class="label"><span>(00)</span> Phones, laptops &amp; accessories</p>
+        <h1 class="hero__title">Buy it. Sell it. Swap it for something <em>better.</em></h1>
+      </div>
+      <div class="hero__side">
+        <p class="hero__lede">Every iPhone and Android, MacBooks and laptops, new and pre-owned, with the chargers, power banks and cases to match. Bring your old one in and trade up. Every price is on the site.</p>
+        <div class="hero__cta">
+          <a class="btn btn--ink" href="#shop"><span>Shop the collection</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="textlink" href="#swap">What's my phone worth?</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero__art">
+      <div class="hero__stage" data-hero-stage aria-hidden="true"></div>
+      <figcaption class="hero__cap">
+        <span>Fig. 01 · MacBook, iPhone</span>
+        <span>Pre-owned iPhones <b data-hero-price>from</b></span>
+      </figcaption>
+    </figure>
+
+    <dl class="hero__stats">
+      <div><dt>In stock now</dt><dd data-stat-total>0</dd></div>
+      <div><dt>Phones</dt><dd data-stat-phones>0</dd></div>
+      <div><dt>Laptops &amp; MacBooks</dt><dd data-stat-laptops>0</dd></div>
+      <div><dt>Accessories</dt><dd data-stat-acc>0</dd></div>
+    </dl>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Buy</span><i>✳</i><span>Sell</span><i>✳</i><span>Swap</span><i>✳</i><span>iPhone</span><i>✳</i><span>Android</span><i>✳</i><span>MacBook</span><i>✳</i><span>Laptops</span><i>✳</i><span>Accessories</span><i>✳</i>
+      <span>Buy</span><i>✳</i><span>Sell</span><i>✳</i><span>Swap</span><i>✳</i><span>iPhone</span><i>✳</i><span>Android</span><i>✳</i><span>MacBook</span><i>✳</i><span>Laptops</span><i>✳</i><span>Accessories</span><i>✳</i>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SHOP ======================= -->
+<section class="section shop" id="shop" aria-labelledby="shop-h">
+  <div class="wrap">
+    <header class="sechead sechead--wide">
+      <p class="label"><span>(01)</span> The shop</p>
+      <h2 id="shop-h" class="sechead__title">What's on <em>the shelf</em></h2>
+      <p class="sechead__note">Phones, laptops and everything that plugs into them. Don't see your model? We can usually get it. Order here, we confirm on WhatsApp, you collect or we deliver.</p>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Category" data-tabs></div>
+      <div class="controls__row">
+        <label class="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <span class="sr">Search products</span>
+          <input type="search" placeholder="Search iPhone 13, MacBook, charger" data-search autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="seg" role="group" aria-label="Condition" data-condition>
+          <button type="button" class="is-on" data-val="all">All</button>
+          <button type="button" data-val="new">New</button>
+          <button type="button" data-val="pre-owned">Pre-owned</button>
+        </div>
+        <label class="select">
+          <span class="sr">Sort</span>
+          <select data-sort>
+            <option value="featured">Featured</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="results" aria-live="polite" data-results></p>
+    <ul class="grid" data-grid></ul>
+    <div class="empty" data-empty hidden>
+      <p class="empty__title">Not on the shelf <em>yet.</em></p>
+      <p>Not on the site doesn't mean we can't get it.</p>
+      <a class="btn btn--ink" data-wa-ask href="#"><span>Ask us on WhatsApp</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<section class="section how" aria-labelledby="how-h">
+  <div class="wrap">
+    <header class="sechead sechead--wide sechead--dark">
+      <p class="label"><span>(02)</span> How it works</p>
+      <h2 id="how-h" class="sechead__title">Three steps, <em>no card needed.</em></h2>
+      <p class="sechead__note">Nothing is charged on the website. A real person confirms every order.</p>
+    </header>
+    <ol class="how__steps">
+      <li><span class="how__n">i.</span><h3>Pick it here</h3><p>Add things to the bag and choose collect or delivery.</p></li>
+      <li><span class="how__n">ii.</span><h3>We confirm on WhatsApp</h3><p>We check stock, hold it for you and agree how you'd like to pay.</p></li>
+      <li><span class="how__n">iii.</span><h3>Collect or receive</h3><p>Pay when you collect, or before we send it out. Got something to swap? Bring it along.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= SELL & SWAP ======================= -->
+<section class="section tradein" id="swap" aria-labelledby="ti-h">
+  <div class="wrap tradein__grid">
+    <header class="sechead">
+      <p class="label"><span>(03)</span> Sell &amp; Swap</p>
+      <h2 id="ti-h" class="sechead__title">Sell it for cash, or <em>swap it up.</em></h2>
+      <p class="sechead__note">Get a rough value for your phone or laptop before you leave the house. Sell it to us, or put it towards anything in the shop and pay the difference.</p>
+      <div class="bring">
+        <p class="bring__title">Bring with you</p>
+        <ol class="bring__list">
+          <li><b>Photo ID</b><span>We keep a record of who we buy from. It keeps stolen devices off our shelf.</span></li>
+          <li><b>Signed out of iCloud or Google</b><span>Find My turned off. We can help you do it at the counter.</span></li>
+          <li><b>Your stuff backed up</b><span>Every device we take in gets wiped properly.</span></li>
+        </ol>
+      </div>
+    </header>
+
+    <form class="valuer" data-tradein novalidate>
+      <div class="valuer__head">
+        <span>Valuation</span>
+        <span data-ticket-date></span>
+      </div>
+      <div class="seg seg--wide" role="group" aria-label="Sell or swap" data-ti-mode>
+        <button type="button" class="is-on" data-val="sell" aria-pressed="true">Sell for cash</button>
+        <button type="button" data-val="swap" aria-pressed="false"><svg class="ic"><use href="#i-swap"/></svg> Swap for something</button>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Your device</span>
+        <select data-ti-model></select>
+      </label>
+
+      <fieldset class="field">
+        <legend>Storage</legend>
+        <div class="chips" data-ti-storage></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>Condition: <b data-ti-cond-label>Good</b></legend>
+        <input class="range" type="range" min="0" max="4" step="1" value="1" data-ti-cond aria-describedby="ti-hint">
+        <div class="range__scale" aria-hidden="true" data-ti-scale></div>
+        <p class="field__hint" id="ti-hint" data-ti-hint></p>
+      </fieldset>
+
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" data-ti-box><span class="toggle__ui"></span> Original box &amp; charger</label>
+        <label class="toggle"><input type="checkbox" data-ti-batt><span class="toggle__ui"></span> Battery health under 80%</label>
+      </div>
+
+      <label class="field" data-ti-want-field hidden>
+        <span class="field__label">Swap it for</span>
+        <select data-ti-want></select>
+      </label>
+
+      <div class="valuer__out" aria-live="polite" data-ti-out></div>
+
+      <button class="btn btn--ink btn--block" type="submit"><span data-ti-submit>Send this to Buddah</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <p class="fineprint">A rough guide, not a promise. Assumes the device isn't finance-locked, blacklisted or account-locked. Final offer after a quick look in the shop.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= REPAIRS ======================= -->
+<section class="section repairs" id="repairs" aria-labelledby="rep-h">
+  <div class="wrap repairs__grid">
+    <header class="sechead sechead--dark">
+      <p class="label"><span>(04)</span> Repairs</p>
+      <h2 id="rep-h" class="sechead__title">Broken? <em>Leave it with us.</em></h2>
+      <p class="sechead__note">We don't fix devices ourselves. We hand them to a technician we trust and deal with everything for you. You get a price <b data-quote-time>the same day</b>, and nothing is touched until you say yes.</p>
+      <ol class="flow">
+        <li><span>01</span>Drop it at the shop</li>
+        <li><span>02</span>We get you a price</li>
+        <li><span>03</span>You say yes, we sort it</li>
+        <li><span>04</span>Collect it from us</li>
+      </ol>
+    </header>
+
+    <form class="ticket" data-repair novalidate>
+      <div class="ticket__top">
+        <span>Repair request</span>
+        <span data-ticket-no>No. 0000</span>
+      </div>
+
+      <fieldset class="field">
+        <legend>01 · Device</legend>
+        <div class="chips" data-rep-brands></div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field__label">02 · Model</span>
+        <select data-rep-model required></select>
+      </label>
+
+      <fieldset class="field">
+        <legend>03 · What's wrong</legend>
+        <div class="issues" data-rep-issues></div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field__label">Anything else? <i>(optional)</i></span>
+        <input type="text" data-rep-detail placeholder="e.g. dropped it, touch still works">
+      </label>
+
+      <div class="ticket__tear" aria-hidden="true"></div>
+
+      <div class="ticket__total" aria-live="polite">
+        <div>
+          <span class="ticket__k">Price</span>
+          <strong class="ticket__price ticket__price--sm">Quoted <em data-quote-time>the same day</em></strong>
+        </div>
+        <div class="ticket__meta">
+          <span class="ticket__note">You get the price on WhatsApp before any work starts. No yes, no charge.</span>
+        </div>
+      </div>
+
+      <label class="field field--inline">
+        <span class="field__label">Your name</span>
+        <input type="text" data-rep-name autocomplete="name" placeholder="So we know who's asking">
+      </label>
+
+      <button class="btn btn--ink btn--block" type="submit"><span>Ask for a price on WhatsApp</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+      <p class="fineprint">Opens WhatsApp with your details filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======================= VISIT ======================= -->
+<section class="section visit" id="visit" aria-labelledby="visit-h">
+  <div class="wrap">
+    <header class="sechead sechead--wide">
+      <p class="label"><span>(05)</span> Visit</p>
+      <h2 id="visit-h" class="sechead__title">Come by <em>the counter.</em></h2>
+      <p class="sechead__note">See it, hold it, test it before you pay. Bring your old device if you're swapping.</p>
+    </header>
+    <div class="visit__grid">
+      <div class="visit__col">
+        <p class="visit__k">Address</p>
+        <address class="visit__addr" data-address></address>
+        <div class="visit__links">
+          <a class="btn btn--ink" data-maps href="#" target="_blank" rel="noopener"><span>Directions</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--line" data-wa href="#" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+        </div>
+        <p class="visit__k">Contact</p>
+        <p class="visit__line"><a data-tel href="#"><span data-phone-display>Call</span></a></p>
+        <ul class="visit__social" data-social></ul>
+      </div>
+
+      <div class="hours">
+        <p class="visit__k">Opening hours</p>
+        <table class="hours__table" data-hours></table>
+      </div>
+
+      <a class="map" data-maps href="#" target="_blank" rel="noopener" aria-label="Open the shop location in maps">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="mapdots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="var(--map-dot)"/></pattern>
+          </defs>
+          <rect width="400" height="300" fill="var(--map-bg)"/>
+          <rect width="400" height="300" fill="url(#mapdots)"/>
+          <g fill="var(--map-block)" stroke="var(--map-line)" stroke-width="1">
+            <rect x="18" y="20" width="110" height="70"/><rect x="146" y="20" width="80" height="70"/>
+            <rect x="244" y="20" width="140" height="70"/><rect x="18" y="128" width="70" height="80"/>
+            <rect x="106" y="128" width="120" height="80"/><rect x="292" y="128" width="92" height="80"/>
+            <rect x="18" y="226" width="160" height="60"/><rect x="196" y="226" width="188" height="60"/>
+          </g>
+          <path d="M0 109 H400 M244 109 V300 M137 0 V128" stroke="var(--map-bg)" stroke-width="18"/>
+          <path d="M0 109 H400 M244 109 V300 M137 0 V128" stroke="var(--map-road)" stroke-width=".8" stroke-dasharray="2 4"/>
+          <rect x="244" y="128" width="40" height="80" fill="var(--ink)"/>
+          <g transform="translate(264 150)">
+            <circle r="22" fill="none" stroke="var(--ink)" stroke-width=".8"><animate attributeName="r" values="12;30;12" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></circle>
+            <circle r="5" fill="var(--paper)"/>
+          </g>
+          <text x="40" y="104" font-family="Geist Mono, monospace" font-size="8" fill="var(--muted)" letter-spacing="1.5">HIGH STREET</text>
+          <text x="292" y="222" font-family="Geist Mono, monospace" font-size="8" fill="var(--ink)" letter-spacing="1.5">BUDDAH</text>
+        </svg>
+        <span class="map__cta">Open in Maps <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="section faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq__grid">
+    <header class="sechead">
+      <p class="label"><span>(06)</span> Questions</p>
+      <h2 id="faq-h" class="sechead__title">Asked at <em>the counter.</em></h2>
+      <p class="sechead__note">Can't find your answer? <a class="textlink" data-wa href="#">Message us</a>.</p>
+    </header>
+    <div class="faq__list">
+      <details>
+        <summary><span class="faq__n">01</span>How does swapping work?</summary>
+        <p>Bring in your phone or laptop. We check it over, give you a price, and take that off whatever you want from the shop. You pay the difference, or if yours is worth more, we pay you. Use the <a href="#swap">Sell &amp; Swap</a> tool for a rough figure first.</p>
+      </details>
+      <details>
+        <summary><span class="faq__n">02</span>Are pre-owned phones and laptops unlocked?</summary>
+        <p>Yes. Before anything goes on the shelf we check it's signed out of iCloud or Google, not blacklisted and not on finance. Phones are network-unlocked.</p>
+      </details>
+      <details>
+        <summary><span class="faq__n">03</span>What do the grades mean?</summary>
+        <p><b>Grade A</b> looks close to new, you'd have to hunt for a mark. <b>Grade B</b> has light wear on the frame or back, but the screen is clean. Battery health is listed on every pre-owned device.</p>
+      </details>
+      <details data-warranty-faq>
+        <summary><span class="faq__n">04</span>Do pre-owned devices come with a warranty?</summary>
+        <p>Yes, <span data-warranty>3</span> months on pre-owned phones and laptops for faults that happen on their own. Drops and water aren't covered. Keep your receipt.</p>
+      </details>
+      <details>
+        <summary><span class="faq__n">05</span>Do you do repairs?</summary>
+        <p>Not ourselves. We work with a technician we trust: you drop it with us, we get you a price, and once you say yes we handle it and you collect it from the shop. See <a href="#repairs">Repairs</a>.</p>
+      </details>
+      <details>
+        <summary><span class="faq__n">06</span>Why is there no card payment on the website?</summary>
+        <p>Because we'd rather speak to you first. We confirm stock on WhatsApp, then you pay when you collect or before we send it. No card details stored on a website.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div>
+        <p class="foot__k">Shop</p>
+        <a href="#shop">Phones</a><a href="#shop">Laptops &amp; MacBooks</a><a href="#shop">Accessories</a>
+      </div>
+      <div>
+        <p class="foot__k">Services</p>
+        <a href="#swap">Sell your device</a><a href="#swap">Swap and top up</a><a href="#repairs">Repairs</a>
+      </div>
+      <div>
+        <p class="foot__k">Visit</p>
+        <p data-address></p>
+      </div>
+      <div>
+        <p class="foot__k">Talk to us</p>
+        <a data-wa href="#">WhatsApp</a><a data-tel href="#"><span data-phone-display>Call</span></a>
+      </div>
+    </div>
+    <div class="foot__big" aria-hidden="true">buddah</div>
+    <div class="foot__row">
+      <p>© <span data-year></span> Buddah</p>
+      <p class="foot__small">Brand and model names belong to their owners and are used only to describe products we sell.</p>
+      <a href="#top" class="foot__top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= PRODUCT DIALOG ======================= -->
+<dialog class="pd" data-pd aria-labelledby="pd-name">
+  <form method="dialog" class="pd__close-form"><button class="iconbtn pd__close" type="button" data-pd-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></form>
+  <div class="pd__grid">
+    <div class="pd__art" data-pd-art></div>
+    <div class="pd__info">
+      <p class="pd__brand" data-pd-brand></p>
+      <h2 class="pd__name" id="pd-name" data-pd-name></h2>
+      <div class="pd__badges" data-pd-badges></div>
+      <p class="pd__blurb" data-pd-blurb></p>
+
+      <div class="pd__opt" data-pd-colour-wrap>
+        <p class="pd__label">Colour: <b data-pd-colour-name></b></p>
+        <div class="swatches" data-pd-colours></div>
+      </div>
+      <div class="pd__opt" data-pd-option-wrap>
+        <p class="pd__label" data-pd-option-label>Option</p>
+        <div class="chips" data-pd-options></div>
+      </div>
+
+      <div class="pd__buy">
+        <strong class="pd__price" data-pd-price></strong>
+        <div class="qty" data-pd-qty>
+          <button type="button" data-q="-1" aria-label="Fewer"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <output data-pd-qty-val>1</output>
+          <button type="button" data-q="1" aria-label="More"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ink btn--block" data-pd-add>Add to bag</button>
+      <button type="button" class="linkbtn" data-pd-swap hidden>Got something to swap? Work out the top-up</button>
+      <p class="pd__stock" data-pd-stock></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ======================= CART DRAWER ======================= -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="cart" data-cart aria-label="Bag" aria-hidden="true" tabindex="-1">
+  <header class="cart__head">
+    <h2>Bag <span class="cart__n" data-cart-count>0</span></h2>
+    <button class="iconbtn" type="button" data-close-cart aria-label="Close bag"><svg class="ic"><use href="#i-x"/></svg></button>
   </header>
 
-  <main class="grid" data-grid></main>
+  <div class="cart__body">
+    <ul class="cart__list" data-cart-list></ul>
+    <div class="cart__empty" data-cart-empty>
+      <p class="empty__title">Your bag is <em>empty.</em></p>
+      <button class="btn btn--line" type="button" data-close-cart data-goto="#shop"><span>Go to the shop</span></button>
+    </div>
 
-  <footer>
-    <p>To use one as the real website: rename that file to <code>index.html</code> (and delete this page), then upload the whole folder. The README has the details.</p>
+    <form class="checkout" data-checkout novalidate>
+      <fieldset class="field">
+        <legend>Getting it to you</legend>
+        <div class="radios" data-delivery></div>
+      </fieldset>
+      <label class="field">
+        <span class="field__label">Name</span>
+        <input type="text" name="name" autocomplete="name" required placeholder="First name is fine">
+        <span class="field__err">We need a name to hold your order.</span>
+      </label>
+      <label class="field" data-addr-field hidden>
+        <span class="field__label">Delivery address</span>
+        <textarea name="addr" rows="2" autocomplete="street-address" placeholder="House, street, area, city"></textarea>
+        <span class="field__err">Where should we send it?</span>
+      </label>
+      <label class="toggle toggle--block">
+        <input type="checkbox" name="swap"><span class="toggle__ui"></span> I've got a device to swap in
+      </label>
+      <label class="field">
+        <span class="field__label">Anything else? <i>(optional)</i></span>
+        <input type="text" name="note" placeholder="e.g. can you put the glass on when I collect">
+      </label>
+    </form>
+  </div>
+
+  <footer class="cart__foot" data-cart-foot>
+    <dl class="sum">
+      <div><dt>Items</dt><dd data-sum-items>0</dd></div>
+      <div><dt>Delivery</dt><dd data-sum-del>Free</dd></div>
+      <div class="sum__total"><dt>Total</dt><dd data-sum-total>0</dd></div>
+    </dl>
+    <button class="btn btn--ink btn--block" type="button" data-send="wa"><span>Send order on WhatsApp</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+    <button class="linkbtn" type="button" data-send="mail">or send it by email</button>
   </footer>
+</aside>
 
-  <script>
-    const designs = [
-      { file: "counter.html", name: "Counter", what: "Full online shop. Warm paper, orange and a green repair-mat look. Basket, product pop-ups, sell & swap calculator, repair requests, and three colour themes.", best: "Best for: selling a lot online with a proper basket." },
-      { file: "plain.html", name: "Plain", what: "A calm, one-column page about the business. Serif type, no pictures. What we do, what we stock, a short price list, how swapping works, and where to find us.", best: "Best for: a simple, trustworthy business page." },
-      { file: "market.html", name: "Market", what: "Loud and bold like a shop flyer. Giant BUY. SELL. SWAP., price-tag cards that scroll sideways, each with its own WhatsApp button, and a Swap Desk.", best: "Best for: standing out and quick WhatsApp sales." },
-      { file: "showroom.html", name: "Showroom", what: "Dark and premium. One featured device per screen with colour picker, a clean list of everything in stock, and an exchange calculator.", best: "Best for: high-end phones and MacBooks." },
-      { file: "chat.html", name: "Chat", what: "The whole site is a conversation. Customers tap answers to buy, sell, swap, find accessories or ask about repairs, and it ends on WhatsApp.", best: "Best for: customers who'd rather just ask." }
-    ];
-    const grid = document.querySelector("[data-grid]");
-    grid.innerHTML = designs.map((d, i) => `
-      <article class="card">
-        <div class="shot"><iframe src="${d.file}" title="Preview of the ${d.name} design" loading="lazy" tabindex="-1" aria-hidden="true"></iframe><a href="${d.file}" aria-label="Open ${d.name}"></a></div>
-        <div class="info">
-          <span class="num">Design ${i + 1}</span>
-          <h2>${d.name}</h2>
-          <p>${d.what}</p>
-          <p class="best">${d.best}</p>
-          <div class="btns"><a class="open" href="${d.file}">Open full site</a><a class="mob" href="${d.file}" target="_blank" rel="noopener">New tab</a></div>
-        </div>
-      </article>`).join("");
-    // scale each 1366px-wide preview down to fit its card
-    const fit = () => document.querySelectorAll(".shot").forEach(s => { s.querySelector("iframe").style.transform = `scale(${s.clientWidth / 1366})`; });
-    addEventListener("resize", fit); fit();
-  </script>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="js/data.js?v=2026121804"></script>
+<script src="js/art.js?v=2026121804"></script>
+<script src="js/counter.js?v=2026121804"></script>
 </body>
 </html>

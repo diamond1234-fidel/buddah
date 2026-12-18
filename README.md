@@ -1,26 +1,22 @@
-# Buddah websites
+# Buddah website
 
-Five complete website designs for Buddah (buy, sell and swap phones, laptops and accessories). Pick one.
+Buy, sell and swap phones, laptops and accessories. A black and white online shop with full-colour product pictures and one accent colour (electric blue, `--pop` at the top of `css/counter.css`).
 
-Open **`index.html`** to see all five side by side with live previews.
+It's plain HTML, CSS and JavaScript, with nothing to build or install.
 
-| # | File | Style | Best for |
-|---|---|---|---|
-| 1 | `counter.html` | Full online shop: basket, product pop-ups, sell & swap calculator, repair requests, 3 colour themes | Selling a lot online |
-| 2 | `plain.html` | Calm one-column page about the business, serif text, short price list | A simple, trustworthy business page |
-| 3 | `market.html` | Loud flyer style, sideways-scrolling price tags, a WhatsApp button on every item, Swap Desk | Standing out, quick WhatsApp sales |
-| 4 | `showroom.html` | Dark and premium, one featured device per screen, clean stock list, exchange calculator | High-end phones and MacBooks |
-| 5 | `chat.html` | The whole site is a guided chat that ends on WhatsApp | Customers who'd rather just ask |
+Light and dark mode follow each visitor's phone or computer setting automatically. The half-moon button in the header lets them pick Automatic, Light or Dark instead.
 
-## Using the one you pick
+## See it on your computer
 
-1. Rename the chosen file to `index.html` (delete or rename the current `index.html` chooser first).
-2. You can delete the other design files, but keep the `js/`, `css/` and `assets/` folders.
-3. Upload the whole folder to a host. Netlify Drop (app.netlify.com/drop) is free: drag the folder onto the page.
+Run this inside this folder, then open http://localhost:5173
 
-## One settings file for all five: `js/data.js`
+```
+python -m http.server 5173
+```
 
-Every design reads from this file, so you only edit it once. Look for `>>> EDIT`.
+## Before it goes live: edit `js/data.js`
+
+Everything you change day to day is in this one file. Look for `>>> EDIT`.
 
 | What | Setting | Now |
 |---|---|---|
@@ -36,13 +32,11 @@ Every design reads from this file, so you only edit it once. Look for `>>> EDIT`
 | Sell and swap values | `tradein.models` | **examples** |
 | How fast repair prices come back | `repairs.quoteTime` | "the same day" |
 
-**All prices are rough examples converted to Naira.** Put in real prices before sharing.
-
-Showroom's three full-screen devices are set at the top of `js/showroom.js` (`FEATURED`).
+**All prices are rough examples.** Put in real prices before sharing the link.
 
 ## Check the wording matches how you work
 
-These are written as fact on the sites. Change or delete anything that isn't true:
+These are written as fact on the site. Change or delete anything that isn't true:
 
 - No payment online. Customers pay when they collect, or before delivery.
 - Repairs go to a partner technician. You send the price first, and nothing is done without a yes.
@@ -50,27 +44,33 @@ These are written as fact on the sites. Change or delete anything that isn't tru
 - People selling to you bring ID. Every device gets wiped.
 - Grades A and B, and battery health shown on pre-owned devices.
 
-## How messages reach you
+## How orders reach you
 
-There's no card payment and no server. Every button opens WhatsApp with the message already typed (item, price, options, swap estimate or repair details), and the customer just presses send.
+There's no card payment and no server. Every button opens WhatsApp with the message already typed (basket, totals, delivery, swap estimate or repair details), and the customer just presses send.
 
 ## Adding a product
 
 Copy a product block in `js/data.js`, give it a new `id`, and edit it. `art` picks the drawing:
 `phone`, `laptop`, `case`, `sleeve`, `charger`, `cable`, `buds`, `headphones`, `powerbank`, `glass`, `watch`, `carmount`.
-For laptops, add `os: "mac"` or `os: "windows"`. The drawings recolour themselves from the `colours` list.
+For laptops, add `os: "mac"` or `os: "windows"`. Products show in greyscale on the shop cards and in their real colours in the product pop-up.
+
+## Putting it online (Vercel)
+
+From this folder:
+
+```
+npx vercel login
+npx vercel --prod
+```
 
 ## Files
 
 ```
-index.html          design chooser (replace with your pick)
-counter.html        design 1   css/counter.css   js/counter.js
-plain.html          design 2   css/plain.css
-market.html         design 3   css/market.css    js/market.js
-showroom.html       design 4   css/showroom.css  js/showroom.js
-chat.html           design 5   css/chat.css      js/chat.js
-js/data.js          shop settings and products (shared)
-js/core.js          shared helpers for designs 2 to 5
-js/art.js           SVG product drawings (shared)
+index.html          the page
+css/counter.css     all styling
+js/data.js          shop settings and products  <- edit this
+js/counter.js       shop, basket, sell & swap, repairs
+js/art.js           SVG product drawings
 assets/favicon.svg
+vercel.json         clean links on Vercel
 ```

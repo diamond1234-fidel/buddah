@@ -101,7 +101,7 @@
       const edge = shade(c, -0.35);
       return `<defs>
           <linearGradient id="${g}" x1="0" y1="0" x2=".6" y2="1">
-            <stop offset="0" stop-color="var(--accent)"/><stop offset=".55" stop-color="#ffb02e"/><stop offset="1" stop-color="#f6e7c8"/>
+            <stop offset="0" stop-color="var(--screen-a, #ff5a1f)"/><stop offset=".55" stop-color="var(--screen-b, #ffb02e)"/><stop offset="1" stop-color="var(--screen-c, #f6e7c8)"/>
           </linearGradient>
           <clipPath id="${g}c"><rect x="65" y="18" width="70" height="160" rx="13"/></clipPath>
         </defs>
@@ -111,7 +111,7 @@
         <g clip-path="url(#${g}c)">
           <rect x="65" y="18" width="70" height="160" fill="url(#${g})"/>
           <circle cx="132" cy="150" r="46" fill="#15130f" opacity=".9"/>
-          <circle cx="132" cy="150" r="28" fill="var(--accent)"/>
+          <circle cx="132" cy="150" r="28" fill="var(--accent, #ff5a1f)"/>
           <path d="M65 118 Q100 96 135 122 V178 H65Z" fill="#15130f" opacity=".12"/>
         </g>
         <rect x="88" y="23" width="24" height="7" rx="3.5" fill="#0b0b0c"/>
@@ -244,7 +244,7 @@
         <rect x="69" y="59" width="62" height="80" rx="18" fill="#060607"/>
         <rect x="136" y="82" width="5" height="18" rx="2.5" fill="#3b3c40"/>
         <circle cx="100" cy="99" r="22" fill="none" stroke="#2a2b2e" stroke-width="5"/>
-        <path d="M100 77 a22 22 0 1 1 -20.7 29.5" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 77 a22 22 0 1 1 -20.7 29.5" fill="none" stroke="var(--accent, #ff5a1f)" stroke-width="5" stroke-linecap="round"/>
         <text x="100" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#fff">8,412</text>
         <text x="100" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="#999">STEPS</text>`;
     },
@@ -254,7 +254,7 @@
       const mac = p.os !== "windows";
       const edge = shade(c, -0.25);
       const wall = mac
-        ? `<linearGradient id="${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c, 0.35)}"/><stop offset=".5" stop-color="var(--accent)"/><stop offset="1" stop-color="#15130f"/></linearGradient>`
+        ? `<linearGradient id="${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c, 0.35)}"/><stop offset=".5" stop-color="var(--accent, #ff5a1f)"/><stop offset="1" stop-color="#15130f"/></linearGradient>`
         : `<linearGradient id="${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc3ff"/><stop offset=".6" stop-color="#2f62d9"/><stop offset="1" stop-color="#10275e"/></linearGradient>`;
       const screen = mac
         ? `<rect x="30" y="40" width="140" height="92" rx="3" fill="url(#${w})"/>
@@ -294,7 +294,7 @@
         <rect x="92" y="100" width="16" height="46" rx="4" fill="${shade(c, 0.12)}"/>
         <circle cx="100" cy="84" r="44" fill="${c}" stroke="${shade(c, 0.2)}" stroke-width="3"/>
         <circle cx="100" cy="84" r="32" fill="none" stroke="${shade(c, 0.3)}" stroke-width="2" stroke-dasharray="3 3"/>
-        <circle cx="100" cy="84" r="5" fill="var(--accent)"/>`;
+        <circle cx="100" cy="84" r="5" fill="var(--accent, #ff5a1f)"/>`;
     }
   };
 

@@ -65,7 +65,7 @@
     $$("[data-warranty]").forEach(el => el.textContent = S.warrantyMonths);
     if (!S.warrantyMonths) $$("[data-warranty-faq]").forEach(el => el.hidden = true);
     $("[data-year]").textContent = new Date().getFullYear();
-    $("[data-address]").innerHTML = S.address.map(esc).join("<br>");
+    $$("[data-address]").forEach(el => el.innerHTML = S.address.map(esc).join("<br>"));
 
     const social = [];
     if (S.instagram) social.push(`<li><a href="https://instagram.com/${encodeURIComponent(S.instagram)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>@${esc(S.instagram)}</a></li>`);
@@ -73,8 +73,18 @@
     social.push(`<li><a href="mailto:${esc(S.email)}"><svg class="ic"><use href="#i-mail"/></svg>${esc(S.email)}</a></li>`);
     $("[data-social]").innerHTML = social.join("");
 
-    const pre = D.products.filter(p => p.category === "phones" && p.condition === "pre-owned").map(p => p.price);
-    if (pre.length) $("[data-hero-price]").textContent = "from " + money(Math.min(...pre));
+    const pre = D.products.filter(p => p.category === "phones" && p.brand === "Apple" && p.condition === "pre-owned" && p.stock > 0).map(p => p.price);
+    $$("[data-hero-price]").forEach(el => el.textContent = pre.length ? "from " + money(Math.min(...pre)) : "");
+
+    // live stock figures in the hero, counted from js/data.js
+    // number of different products in stock (not units, so 200 screen protectors count once)
+    const units = list => list.filter(p => p.stock > 0).length;
+    const set = (sel, n) => $$(sel).forEach(el => el.textContent = String(n).padStart(2, "0"));
+    set("[data-stat-total]", units(D.products));
+    set("[data-stat-phones]", units(D.products.filter(p => p.category === "phones")));
+    set("[data-stat-laptops]", units(D.products.filter(p => p.category === "laptops")));
+    set("[data-stat-acc]", units(D.products.filter(p => p.category !== "phones" && p.category !== "laptops")));
+    $$("[data-ticket-date]").forEach(el => el.textContent = new Date().toLocaleDateString(S.currency.locale, { day: "2-digit", month: "short", year: "numeric" }));
   }
 
   /* ---------- opening hours ---------- */
@@ -124,12 +134,24 @@
     const back = byId.ip14pro || D.products[0];
     const lap = D.products.find(p => p.art === "laptop" && p.os === "mac") || D.products.find(p => p.art === "laptop");
     const cable = D.products.find(p => p.art === "cable");
+    void cable;
+    // A fixed 16:9 "scene" inside the stage: a MacBook with two iPhones in front,
+    // plus call-outs. Everything is placed in % of the scene, so the composition
+    // stays the same on every screen; the stage around it just grows or shrinks.
     stage.innerHTML = `
-      <svg class="hero__diag" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L100 0" stroke="rgba(255,255,255,.12)" stroke-width=".3"/><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,.1)" stroke-width=".3"/></svg>
-      <div class="hero__item hero__item--a">${Art.render(back, back.colours[0][1])}</div>
-      <div class="hero__item hero__item--b">${Art.render({ name: "Phone" }, "#d9d4ca", "phoneFront")}</div>
-      ${lap ? `<div class="hero__item hero__item--c">${Art.render(lap, "#d9d4ca")}</div>` : ""}
-      ${cable ? `<div class="hero__item hero__item--d">${Art.render(cable, "#b65a34")}</div>` : ""}`;
+      <div class="hero__scene">
+        <div class="hero__floor"></div>
+        ${lap ? `<div class="hero__item hero__item--c">${Art.render(lap, "#dcdddf")}</div>` : ""}
+        <div class="hero__item hero__item--a">${Art.render(back, back.colours[0][1])}</div>
+        <div class="hero__item hero__item--b">${Art.render({ name: "Phone" }, "#d9d9d9", "phoneFront")}</div>
+        <span class="note note--r note--wide" style="left:72.5%;top:16%"><b>Checked by hand</b><small>A.01</small></span>
+        <span class="note note--l note--wide" style="left:15%;top:56%"><b>Wiped clean</b><small>A.02</small></span>
+        <span class="note note--r note--wide" style="left:85%;top:60%"><b>Unlocked</b><small>A.03</small></span>
+        <span class="note note--up note--tall" style="left:44%;top:20.4%"><b>Checked by hand</b><small>A.01</small></span>
+        <span class="note note--down note--tall" style="left:21%;top:83%"><b>Wiped clean</b><small>A.02</small></span>
+        <span class="note note--down note--tall" style="left:79%;top:82%"><b>Unlocked</b><small>A.03</small></span>
+      </div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("is-in")));
 
     const tick = () => {
       const n = new Date();
@@ -144,7 +166,7 @@
     // gentle parallax on pointer
     if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
       const items = $$(".hero__item", stage);
-      const depth = [10, 18, 26, 14];
+      const depth = [6, 14, 22];
       stage.addEventListener("pointermove", e => {
         const r = stage.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
@@ -246,29 +268,34 @@
     const pre = p.condition === "pre-owned";
     const fromPrice = p.options && p.options.some(o => o.add > 0);
     const meta = p.specs && !pre ? p.specs
-      : pre ? `Grade ${p.grade} · battery ${p.battery}%`
+      : pre ? `Battery health ${p.battery}%`
       : p.options ? p.options.map(o => o.label).slice(0, 3).join(" · ") : `${p.colours.length} colour${p.colours.length > 1 ? "s" : ""}`;
+    const no = String(D.products.indexOf(p) + 1).padStart(3, "0");
     return `<li class="card" style="--i:${i}">
-      <button class="card__open" type="button" data-open="${p.id}" aria-label="${esc(p.name)}: see details">
-        <div class="card__art">
-          ${Art.render(p)}
-          <span class="card__cond ${pre ? "card__cond--pre" : ""}">${pre ? "Pre-owned" : "New"}</span>
-          ${out ? `<span class="sticker sticker--out">Sold out</span>` : p.tag ? `<span class="sticker">${esc(p.tag)}</span>` : ""}
-        </div>
-      </button>
+      <div class="card__media">
+        <button class="card__open" type="button" data-open="${p.id}" aria-label="${esc(p.name)}: see details">
+          <div class="card__art">
+            ${Art.render(p)}
+            <span class="card__cond ${pre ? "card__cond--pre" : ""}">${pre ? `Pre-owned · ${esc(p.grade)}` : "New"}</span>
+            <span class="card__idx">No. ${no}</span>
+            ${out ? `<span class="sticker sticker--out">Sold out</span>` : p.tag ? `<span class="sticker">${esc(p.tag)}</span>` : ""}
+          </div>
+        </button>
+        <button class="quickadd" type="button" data-quick="${p.id}" ${out ? "disabled" : ""} aria-label="${out ? "Sold out" : "Add " + esc(p.name) + " to bag"}">
+          <svg class="ic"><use href="#i-plus"/></svg>
+        </button>
+      </div>
       <div class="card__body">
         <span class="card__brand">${esc(p.brand)}</span>
-        <h3 class="card__name">${esc(p.name)}</h3>
-        <span class="card__meta">${esc(meta)}</span>
-        ${p.colours.length > 1 ? `<div class="dots" aria-hidden="true">${p.colours.slice(0, 5).map(c => `<span style="background:${c[1]}"></span>`).join("")}</div>` : ""}
-        <div class="card__foot">
-          <div class="price">${fromPrice ? "<small>from</small>" : ""}${money(p.price)}
-            ${!out && p.stock <= 2 ? `<div class="low">Last ${p.stock === 1 ? "one" : "two"}</div>` : ""}
-          </div>
-          <button class="quickadd" type="button" data-quick="${p.id}" ${out ? "disabled" : ""} aria-label="${out ? "Sold out" : "Add " + esc(p.name) + " to basket"}">
-            <svg class="ic"><use href="#i-plus"/></svg>
-          </button>
+        <div class="card__row">
+          <h3 class="card__name">${esc(p.name)}</h3>
+          <span class="price">${fromPrice ? "<small>from</small>" : ""}${money(p.price)}</span>
         </div>
+        <div class="card__row">
+          <span class="card__meta">${esc(meta)}</span>
+          ${!out && p.stock <= 2 ? `<span class="low">Last ${p.stock === 1 ? "one" : "two"}</span>` : ""}
+        </div>
+        ${p.colours.length > 1 ? `<div class="dots" aria-hidden="true">${p.colours.slice(0, 5).map(c => `<span style="background:${c[1]}"></span>`).join("")}</div>` : ""}
       </div>
     </li>`;
   }
@@ -276,6 +303,7 @@
   function renderGrid() {
     const list = filtered();
     $("[data-grid]").innerHTML = list.map(cardHTML).join("");
+    if (typeof watchCards === "function") watchCards();
     $("[data-empty]").hidden = list.length > 0;
     const cat = CATS.find(c => c[0] === view.cat)[1].toLowerCase();
     $("[data-results]").textContent = `${list.length} item${list.length === 1 ? "" : "s"}${view.cat !== "all" ? " in " + cat : ""}${view.q ? ` matching “${view.q}”` : ""}`;
@@ -372,15 +400,34 @@
     const add = $("[data-pd-add]", pd);
     const out = p.stock <= 0;
     add.disabled = out;
-    add.textContent = out ? "Sold out, ask about restock" : `Add to basket · ${money(unit * qty)}`;
+    add.textContent = out ? "Sold out, ask about restock" : `Add to bag · ${money(unit * qty)}`;
     $("[data-pd-stock]", pd).innerHTML = out
       ? `<a href="${waLink(`Hi Buddah, when will the ${p.name} be back in stock?`)}" target="_blank" rel="noopener">Message us and we'll tell you when it's back</a>`
       : p.stock <= 2 ? `<b class="low">Only ${p.stock} left</b> · we'll hold it once you send the order`
       : `In stock`;
   }
 
+  /* close the pop-up with an exit animation instead of snapping shut */
+  function closePd(then) {
+    if (!pd.open || pd.classList.contains("is-closing")) return;
+    const done = () => {
+      pd.classList.remove("is-closing");
+      pd.style.transform = "";
+      pd.close();
+      if (typeof then === "function") then();
+    };
+    if (reduceMotion) return done();
+    pd.classList.add("is-closing");
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; done(); } };
+    pd.addEventListener("animationend", finish, { once: true });
+    setTimeout(finish, 450); // safety net if the animation event never fires
+  }
+  $("[data-pd-close]", pd).addEventListener("click", () => closePd());
+  pd.addEventListener("cancel", e => { e.preventDefault(); closePd(); }); // Esc key
+
   pd.addEventListener("click", e => {
-    if (e.target === pd) { pd.close(); return; } // backdrop click
+    if (e.target === pd) { closePd(); return; } // backdrop click
     const sw = e.target.closest("[data-sw]");
     if (sw) {
       pdState.colour = +sw.dataset.sw;
@@ -405,14 +452,13 @@
     const { p, colour, option, qty } = pdState;
     const line = addToCart(p, p.colours[colour][0], p.options ? p.options[option].label : null, qty);
     if (!line) return;
-    pd.close();
-    openCart();
+    pdState.opener = null;
+    closePd(openCart);
   });
   $("[data-pd-swap]", pd).addEventListener("click", () => {
     const id = pdState.p.id;
     pdState.opener = null;
-    pd.close();
-    swapInto(id);
+    closePd(() => swapInto(id));
   });
   pd.addEventListener("close", () => {
     document.body.classList.remove("is-locked");
@@ -438,12 +484,13 @@
     let line = cart.find(l => l.key === key);
     const inCart = cart.filter(l => l.id === p.id).reduce((s, l) => s + l.qty, 0);
     const room = p.stock - inCart;
-    if (room <= 0) { toast(`You've got all ${p.stock} we have in your basket`); return null; }
+    if (room <= 0) { toast(`You've got all ${p.stock} we have in your bag`); return null; }
     const n = Math.min(qty, room);
     if (n < qty) toast(`Only ${p.stock} in stock: added ${n}`);
     if (line) line.qty += n; else { line = { key, id: p.id, colour, option, qty: n }; cart.push(line); }
     save(); renderCart();
     const btn = $(".cartbtn"); btn.classList.remove("is-bump"); void btn.offsetWidth; btn.classList.add("is-bump");
+    if (navigator.vibrate) navigator.vibrate(8); // a light tap on phones that support it
     return line;
   }
 
@@ -469,7 +516,7 @@
     $$("[data-cart-count]").forEach(el => el.textContent = count);
     const cartEl = $("[data-cart]");
     cartEl.classList.toggle("is-empty", cart.length === 0);
-    $(".cartbtn").setAttribute("aria-label", `Open basket, ${count} item${count === 1 ? "" : "s"}`);
+    $(".cartbtn").setAttribute("aria-label", `Open bag, ${count} item${count === 1 ? "" : "s"}`);
 
     $("[data-cart-list]").innerHTML = cart.map(l => {
       const p = byId[l.id];
@@ -552,7 +599,20 @@
 
     $("[data-cart-list]").addEventListener("click", e => {
       const q = e.target.closest("[data-cq]"); if (q) return changeQty(q.dataset.key, +q.dataset.cq);
-      const r = e.target.closest("[data-rm]"); if (r) return removeLine(r.dataset.rm);
+      const r = e.target.closest("[data-rm]");
+      if (r) {
+        // fold the line away smoothly, then remove it
+        const li = r.closest(".line");
+        if (!li || reduceMotion || !li.animate) return removeLine(r.dataset.rm);
+        const h = li.offsetHeight;
+        li.style.overflow = "hidden";
+        li.animate([
+          { height: h + "px", opacity: 1, transform: "none" },
+          { height: "0px", opacity: 0, transform: "translateX(24px)", paddingTop: "0px", paddingBottom: "0px" }
+        ], { duration: 380, easing: "cubic-bezier(.32,.72,0,1)", fill: "forwards" })
+          .finished.then(() => removeLine(r.dataset.rm));
+        return;
+      }
     });
 
     form.addEventListener("change", e => {
@@ -611,7 +671,7 @@
     } else {
       openExternal(waLink(msg));
       toast("WhatsApp opened. Press send and we'll confirm.", {
-        label: "Clear basket", fn: () => { cart = []; save(); renderCart(); }
+        label: "Clear bag", fn: () => { cart = []; save(); renderCart(); }
       });
     }
   }
@@ -752,7 +812,12 @@
   function setMode(mode) {
     ti.mode = mode;
     $$("[data-ti-mode] button").forEach(x => { const on = x.dataset.val === mode; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
-    $("[data-ti-want-field]").hidden = mode !== "swap";
+    const wantField = $("[data-ti-want-field]");
+    const show = mode === "swap";
+    if (show && wantField.hidden) {
+      wantField.hidden = false;
+      if (!reduceMotion && wantField.animate) wantField.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.32,.72,0,1)" });
+    } else if (!show) wantField.hidden = true;
     $("[data-ti-submit]").textContent = mode === "swap" ? "Ask about this swap" : "Send this to Buddah";
     value();
   }
@@ -803,6 +868,25 @@
         </div>
         <svg class="valuer__meter" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="8" rx="4" fill="var(--line)"/><rect width="${Math.max(4, (v.cash / max) * 200)}" height="8" rx="4" fill="var(--accent)"/></svg>`;
     }
+    // roll the big number smoothly from the last value to the new one
+    const target = ti.mode === "swap" && v.want ? Math.abs(v.topUp) : v.cash;
+    rollMoney($(".valuer__num", out), lastValuer, target);
+    lastValuer = target;
+  }
+  let lastValuer = 0;
+
+  /* smooth number roll, like iOS counters (skipped when motion is reduced) */
+  function rollMoney(el, from, to, ms = 650) {
+    if (!el) return;
+    if (reduceMotion || from === to) { el.textContent = money(to); return; }
+    const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 4);
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms);
+      el.textContent = money(Math.round(from + (to - from) * ease(t)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
   /* open the swap tool with a product already picked */
@@ -829,32 +913,191 @@
     if (announce) toast(`Design: ${THEMES.find(t => t[0] === name)[1]}`);
   }
 
+  // This design is black & white only; clear any colour theme a visitor picked before.
   function initThemes() {
-    let saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
-    setTheme(saved || D.defaultTheme || "counter");
-    $$("[data-theme-set]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeSet, true)));
-    $("[data-theme-cycle]").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const i = THEMES.findIndex(t => t[0] === cur);
-      setTheme(THEMES[(i + 1) % THEMES.length][0], true);
-    });
+    document.documentElement.setAttribute("data-theme", "counter");
+    try { localStorage.removeItem(THEME_KEY); } catch (e) { /* ignore */ }
   }
 
   /* ==========================================================================
      REVEAL ON SCROLL
      ========================================================================== */
+  /* Sections animate in EVERY time they come into view, scrolling down or up.
+     When something leaves the screen it quietly resets, so it plays again next time. */
+  let revealIO = null;
+  function watchReveal(els) {
+    if (!revealIO) return;
+    els.forEach(el => { el.classList.add("reveal"); revealIO.observe(el); });
+  }
   function initReveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
-    const els = $$(".sechead, .ticket, .valuer, .hours, .map, .faq__list, .how__steps li, .how__title");
-    els.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (el.matches(".how__steps li") ? (i % 3) * 90 : 0) + "ms"; });
-    const io = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -8% 0px" });
-    els.forEach(el => io.observe(el));
+    revealIO = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) en.target.classList.add("is-in");
+      else en.target.classList.remove("is-in"); // reset once fully off screen
+    }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+    const els = $$(".sechead, .ticket, .valuer, .hours, .map, .faq__list, .how__steps li, .hero__stats div, .ticker, .bring__list li, .flow li, .faq details, .foot__cols > div, .foot__big, .visit__col");
+    // little staggers inside groups so items arrive one after another
+    els.forEach(el => {
+      const group = el.parentElement ? Array.from(el.parentElement.children) : [];
+      const i = group.indexOf(el);
+      if (el.matches(".how__steps li, .hero__stats div, .bring__list li, .flow li, .faq details, .foot__cols > div")) el.style.transitionDelay = (i * 70) + "ms";
+    });
+    watchReveal(els);
+    watchCards();
+  }
+  // product cards replay too, staggered across each row
+  function watchCards() {
+    if (!revealIO) return;
+    const cards = $$("[data-grid] .card");
+    const cols = Math.max(1, getComputedStyle($("[data-grid]")).gridTemplateColumns.split(" ").length);
+    cards.forEach((c, i) => { c.style.animation = "none"; c.style.transitionDelay = ((i % cols) * 70) + "ms"; });
+    watchReveal(cards);
+  }
+
+  /* ==========================================================================
+     LIGHT / DARK: "auto" follows the device and switches live with it
+     ========================================================================== */
+  function initMode() {
+    const MODE_KEY = "buddah.mode";
+    const btn = $("[data-mode-btn]");
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const LABEL = { auto: "Automatic (follows your device)", light: "Light", dark: "Dark" };
+    const ICON = { auto: "i-auto", light: "i-sun", dark: "i-moon" };
+    let pref = "auto";
+    try { pref = localStorage.getItem(MODE_KEY) || "auto"; } catch (e) { /* ignore */ }
+
+    const metas = $$('meta[name="theme-color"]');
+    const apply = (animate) => {
+      const dark = pref === "dark" || (pref === "auto" && mq.matches);
+      const go = () => {
+        document.documentElement.dataset.mode = dark ? "dark" : "light";
+        document.documentElement.dataset.modePref = pref;
+        btn.innerHTML = `<svg class="ic"><use href="#${ICON[pref]}"/></svg>`;
+        btn.setAttribute("aria-label", `Appearance: ${LABEL[pref]}`);
+        btn.title = `Appearance: ${LABEL[pref]}`;
+        // the browser bar colour: follow the device in auto, the choice otherwise
+        metas.forEach(m => {
+          if (!m.dataset.media) m.dataset.media = m.getAttribute("media") || "";
+          if (pref === "auto") { m.setAttribute("media", m.dataset.media); m.content = m.dataset.media.includes("dark") ? "#0d0d0e" : "#ffffff"; }
+          else { m.removeAttribute("media"); m.content = dark ? "#0d0d0e" : "#ffffff"; }
+        });
+      };
+      if (animate && document.startViewTransition && !reduceMotion) document.startViewTransition(go); else go();
+    };
+    btn.addEventListener("click", () => {
+      pref = pref === "auto" ? "light" : pref === "light" ? "dark" : "auto";
+      try { localStorage.setItem(MODE_KEY, pref); } catch (e) { /* ignore */ }
+      apply(true);
+      toast(`Appearance: ${LABEL[pref]}`);
+    });
+    // device switched light/dark (e.g. sunset): follow it smoothly when on auto
+    const onChange = () => { if (pref === "auto") apply(true); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange); else mq.addListener(onChange);
+    apply(false);
+  }
+
+  /* ==========================================================================
+     SMOOTH EXTRAS: counters, scroll drift, swipe-to-close sheets
+     ========================================================================== */
+  function initSmooth() {
+    // hero stats count up the first time they come into view
+    const stats = $$(".hero__stats dd");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      stats.forEach(el => { el.dataset.final = el.textContent; el.textContent = "00"; });
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        // reset when it leaves, count up again every time it comes back
+        if (!e.isIntersecting) { e.target.textContent = "00"; return; }
+        const end = parseInt(e.target.dataset.final, 10) || 0, t0 = performance.now();
+        const tick = now => {
+          const t = Math.min(1, (now - t0) / 900), v = Math.round(end * (1 - Math.pow(1 - t, 3)));
+          e.target.textContent = String(v).padStart(2, "0");
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }), { threshold: .4 });
+      stats.forEach(el => io.observe(el));
+    }
+
+    // the hero devices glide back in each time the hero comes into view
+    const heroStage = $(".hero__stage");
+    if (heroStage && "IntersectionObserver" in window && !reduceMotion) {
+      new IntersectionObserver(es => es.forEach(e => heroStage.classList.toggle("is-in", e.isIntersecting)), { threshold: .15 }).observe(heroStage);
+    }
+
+    // the hero devices drift up a touch as you scroll, for depth
+    const scene = $(".hero__scene");
+    if (scene && !reduceMotion) {
+      let queued = false;
+      window.addEventListener("scroll", () => {
+        if (queued) return; queued = true;
+        requestAnimationFrame(() => { queued = false; scene.style.translate = `0 ${Math.min(window.scrollY, 800) * -0.06}px`; });
+      }, { passive: true });
+    }
+
+    // swipe down to close the product sheet, swipe right to close the bag (touch only)
+    const drag = (el, axis, canStart, onClose) => {
+      let start = null, last = 0, lastT = 0, v = 0;
+      el.addEventListener("touchstart", e => {
+        if (!canStart(e)) return;
+        const t = e.touches[0];
+        start = { x: t.clientX, y: t.clientY }; last = 0; lastT = performance.now(); v = 0;
+      }, { passive: true });
+      el.addEventListener("touchmove", e => {
+        if (!start) return;
+        const t = e.touches[0];
+        const d = axis === "y" ? t.clientY - start.y : t.clientX - start.x;
+        const cross = axis === "y" ? Math.abs(t.clientX - start.x) : Math.abs(t.clientY - start.y);
+        if (d <= 0 || cross > Math.abs(d)) { if (last === 0) { start = null; } return; }
+        const now = performance.now(); v = (d - last) / Math.max(1, now - lastT); last = d; lastT = now;
+        el.classList.add("is-dragging");
+        el.style.transform = axis === "y" ? `translateY(${d}px)` : `translateX(${d}px)`;
+      }, { passive: true });
+      el.addEventListener("touchend", () => {
+        if (!start) return;
+        start = null;
+        el.classList.remove("is-dragging");
+        const size = axis === "y" ? el.offsetHeight : el.offsetWidth;
+        if (last > size * 0.28 || v > 0.6) {
+          // let the closing animation carry on from where the finger let go
+          if (axis === "x") el.style.transform = "";
+          onClose();
+        } else {
+          el.style.transform = ""; // spring back
+        }
+      });
+    };
+    const pd = $("[data-pd]");
+    if (pd) {
+      const grab = document.createElement("span");
+      grab.className = "pd__grab"; grab.setAttribute("aria-hidden", "true");
+      pd.prepend(grab);
+      drag(pd, "y", e => window.innerWidth <= 640 && pd.scrollTop <= 0 && !e.target.closest("button, input, select, .chips, .swatches"), () => closePd());
+    }
+    // FAQ answers open and close with a smooth height animation
+    $$(".faq details").forEach(d => {
+      const summary = $("summary", d);
+      let anim = null;
+      summary.addEventListener("click", e => {
+        if (reduceMotion || !d.animate) return; // let the browser toggle normally
+        e.preventDefault();
+        if (anim) anim.cancel();
+        const start = d.offsetHeight;
+        const closing = d.open;
+        if (!closing) d.open = true;
+        const end = closing ? summary.offsetHeight : d.scrollHeight;
+        d.style.overflow = "hidden";
+        anim = d.animate({ height: [start + "px", end + "px"] }, { duration: closing ? 380 : 480, easing: "cubic-bezier(.32,.72,0,1)" });
+        if (!closing) { const p = $("p", d); if (p) p.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" }); }
+        anim.onfinish = () => { if (closing) d.open = false; d.style.overflow = ""; anim = null; };
+      });
+    });
+
+    const cartEl = $("[data-cart]");
+    if (cartEl) drag(cartEl, "x", e => !e.target.closest("button, input, textarea, select, label, .qty"), () => closeCart());
   }
 
   /* ---------- go ---------- */
+  initMode();
   initThemes();
   fillDetails();
   renderStatus();
@@ -866,4 +1109,5 @@
   initRepairs();
   initTradein();
   initReveal();
+  initSmooth();
 })();

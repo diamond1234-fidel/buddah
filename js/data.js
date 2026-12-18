@@ -347,10 +347,5 @@ window.BUDDAH = {
     // >>> EDIT: extra % added when it's swapped instead of sold for cash.
     // e.g. 0.10 = +10%. Leave 0 if you don't offer a bonus.
     swapBonus: 0
-  },
-
-  /* ---------- DESIGNS ----------------------------------------------------- */
-  // The look the site opens with. Visitors can switch with the button in the header.
-  // "counter" | "midnight" | "studio"
-  defaultTheme: "counter"
+  }
 };
