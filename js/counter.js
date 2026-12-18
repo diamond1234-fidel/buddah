@@ -60,7 +60,7 @@
   function fillDetails() {
     $$("[data-phone-display]").forEach(el => el.textContent = S.phoneDisplay);
     $$("[data-tel]").forEach(el => el.href = "tel:" + S.phoneLink);
-    $$("[data-wa]").forEach(el => el.href = waLink("Hi Buddah, "));
+    $$("[data-wa]").forEach(el => el.href = waLink("Hi Buddha Plug, "));
     $$("[data-maps]").forEach(el => el.href = S.mapsLink);
     $$("[data-warranty]").forEach(el => el.textContent = S.warrantyMonths);
     if (!S.warrantyMonths) $$("[data-warranty-faq]").forEach(el => el.hidden = true);
@@ -308,7 +308,7 @@
     const cat = CATS.find(c => c[0] === view.cat)[1].toLowerCase();
     $("[data-results]").textContent = `${list.length} item${list.length === 1 ? "" : "s"}${view.cat !== "all" ? " in " + cat : ""}${view.q ? ` matching “${view.q}”` : ""}`;
     const ask = $("[data-wa-ask]");
-    ask.href = waLink(`Hi Buddah, do you have ${view.q ? "“" + view.q + "”" : "something I couldn't find on the site"}?`);
+    ask.href = waLink(`Hi Buddha Plug, do you have ${view.q ? "“" + view.q + "”" : "something I couldn't find on the site"}?`);
     ask.target = "_blank"; ask.rel = "noopener";
   }
 
@@ -402,7 +402,7 @@
     add.disabled = out;
     add.textContent = out ? "Sold out, ask about restock" : `Add to bag · ${money(unit * qty)}`;
     $("[data-pd-stock]", pd).innerHTML = out
-      ? `<a href="${waLink(`Hi Buddah, when will the ${p.name} be back in stock?`)}" target="_blank" rel="noopener">Message us and we'll tell you when it's back</a>`
+      ? `<a href="${waLink(`Hi Buddha Plug, when will the ${p.name} be back in stock?`)}" target="_blank" rel="noopener">Message us and we'll tell you when it's back</a>`
       : p.stock <= 2 ? `<b class="low">Only ${p.stock} left</b> · we'll hold it once you send the order`
       : `In stock`;
   }
@@ -650,7 +650,7 @@
     });
     const items = itemsTotal();
     const msg = [
-      `Hi Buddah! I'd like to order:`,
+      `Hi Buddha Plug! I'd like to order:`,
       ``,
       ...lines,
       ``,
@@ -729,7 +729,7 @@
       const name = $("[data-rep-name]").value.trim();
       const detail = $("[data-rep-detail]").value.trim();
       const msg = [
-        `Hi Buddah, can I get a price for a repair?`,
+        `Hi Buddha Plug, can I get a price for a repair?`,
         ``,
         `Device: ${rep.model} (${rep.device})`,
         `Problem: ${issue.label}`,
@@ -789,7 +789,7 @@
       e.preventDefault();
       const v = tiValue();
       const lines = [
-        ti.mode === "swap" ? `Hi Buddah, I'd like to swap my device.` : `Hi Buddah, I'd like to sell my device.`,
+        ti.mode === "swap" ? `Hi Buddha Plug, I'd like to swap my device.` : `Hi Buddha Plug, I'd like to sell my device.`,
         ``,
         `My device: ${v.model.name} (${v.storage.label} storage)`,
         `Condition: ${v.cond.label}`,
@@ -818,7 +818,7 @@
       wantField.hidden = false;
       if (!reduceMotion && wantField.animate) wantField.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.32,.72,0,1)" });
     } else if (!show) wantField.hidden = true;
-    $("[data-ti-submit]").textContent = mode === "swap" ? "Ask about this swap" : "Send this to Buddah";
+    $("[data-ti-submit]").textContent = mode === "swap" ? "Ask about this swap" : "Send this to Buddha Plug";
     value();
   }
 

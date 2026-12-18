@@ -285,7 +285,7 @@
         <path d="M44 104 H156" stroke="${stitch}" stroke-width="1" stroke-dasharray="4 3"/>
         <rect x="88" y="28" width="24" height="18" rx="5" fill="#b48a5e" stroke="${shade("#b48a5e", -0.3)}"/>
         <circle cx="100" cy="40" r="3" fill="#2a2a2a"/>
-        <text x="100" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="2" fill="${stitch}">BUDDAH</text>`;
+        <text x="100" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1.5" fill="${stitch}">BUDDHA PLUG</text>`;
     },
 
     carmount(c) {

@@ -1,4 +1,4 @@
-# Buddah website
+# Buddha Plug website
 
 Buy, sell and swap phones, laptops and accessories. A black and white online shop with full-colour product pictures and one accent colour (electric blue, `--pop` at the top of `css/counter.css`).
 
