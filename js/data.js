@@ -10,7 +10,7 @@ window.BUDDAH = {
 
   /* ---------- SHOP DETAILS ------------------------------------------------ */
   shop: {
-    name: "Buddha Plug",
+    name: "Buddha the Plug",
     tagline: "Buy · Sell · Swap",
 
     // >>> EDIT: WhatsApp number in international format, digits only, no + or spaces.
@@ -199,93 +199,93 @@ window.BUDDAH = {
       blurb: "Big screen and number pad for homework, spreadsheets and Netflix." },
 
     /* ===== CASES ===== */
-    { id: "case-clear", name: "Clear Magnetic Case", brand: "Buddha Plug", category: "cases", art: "case", camera: "duo",
+    { id: "case-clear", name: "Clear Magnetic Case", brand: "Buddha the Plug", category: "cases", art: "case", camera: "duo",
       condition: "new", price: 30000, stock: 40, tag: "Bestseller",
       colours: [["Clear", "#e9eef2"]],
       options: [{ label: "iPhone 16 range", add: 0 }, { label: "iPhone 15 range", add: 0 }, { label: "iPhone 14 range", add: 0 }, { label: "iPhone 13 range", add: 0 }],
       blurb: "Magnets built in, raised lip around the camera, slow to yellow." },
 
-    { id: "case-silicone", name: "Soft Silicone Case", brand: "Buddha Plug", category: "cases", art: "case", camera: "square",
+    { id: "case-silicone", name: "Soft Silicone Case", brand: "Buddha the Plug", category: "cases", art: "case", camera: "square",
       condition: "new", price: 24000, stock: 55,
       colours: [["Clay", "#c4643f"], ["Sage", "#9aab8e"], ["Ink", "#25272b"], ["Butter", "#efd98c"], ["Sky", "#a9c6dd"]],
       options: [{ label: "iPhone", add: 0 }, { label: "Samsung", add: 0 }, { label: "Pixel", add: 0 }, { label: "Redmi", add: 0 }],
       blurb: "Grippy, microfibre lined. Tell us your exact model when you order." },
 
-    { id: "case-rugged", name: "Rugged Armour Case", brand: "Buddha Plug", category: "cases", art: "case", camera: "column",
+    { id: "case-rugged", name: "Rugged Armour Case", brand: "Buddha the Plug", category: "cases", art: "case", camera: "column",
       condition: "new", price: 46000, stock: 18,
       colours: [["Black", "#1e1f21"], ["Olive", "#5b6146"]],
       options: [{ label: "Samsung", add: 0 }, { label: "iPhone", add: 0 }],
       blurb: "Built for building sites and school bags. Kickstand built in." },
 
-    { id: "sleeve", name: "Laptop Sleeve", brand: "Buddha Plug", category: "cases", art: "sleeve",
+    { id: "sleeve", name: "Laptop Sleeve", brand: "Buddha the Plug", category: "cases", art: "sleeve",
       condition: "new", price: 40000, stock: 12,
       colours: [["Charcoal", "#3a3b3e"], ["Camel", "#b48a5e"], ["Navy", "#2a3550"]],
       options: [{ label: "13-14\"", add: 0 }, { label: "15-16\"", add: 8000 }],
       blurb: "Padded felt sleeve with a front pocket for the charger." },
 
     /* ===== CHARGING ===== */
-    { id: "chg-20", name: "20W USB-C Fast Charger", brand: "Buddha Plug", category: "charging", art: "charger",
+    { id: "chg-20", name: "20W USB-C Fast Charger", brand: "Buddha the Plug", category: "charging", art: "charger",
       condition: "new", price: 22000, stock: 70,
       colours: [["White", "#f4f4f2"], ["Black", "#202124"]],
       blurb: "Charges an iPhone 0-50% in around 30 minutes. Safety certified." },
 
-    { id: "chg-65", name: "65W GaN Dual Charger", brand: "Buddha Plug", category: "charging", art: "charger",
+    { id: "chg-65", name: "65W GaN Dual Charger", brand: "Buddha the Plug", category: "charging", art: "charger",
       condition: "new", price: 62000, stock: 22, tag: "Does laptops",
       colours: [["Graphite", "#3a3c40"], ["White", "#f4f4f2"]],
       blurb: "One plug for phone and laptop, MacBook included." },
 
-    { id: "cable-braided", name: "Braided USB-C Cable", brand: "Buddha Plug", category: "charging", art: "cable",
+    { id: "cable-braided", name: "Braided USB-C Cable", brand: "Buddha the Plug", category: "charging", art: "cable",
       condition: "new", price: 14500, stock: 120,
       colours: [["Charcoal", "#2f3134"], ["Sand", "#d9ccb3"], ["Rust", "#b65a34"]],
       options: [{ label: "1 m", add: 0 }, { label: "2 m", add: 5000 }, { label: "C to Lightning 1 m", add: 3000 }],
       blurb: "Thick braided cable that doesn't fray at the end after a month." },
 
-    { id: "pb-10k", name: "10,000mAh Slim Power Bank", brand: "Buddha Plug", category: "charging", art: "powerbank",
+    { id: "pb-10k", name: "10,000mAh Slim Power Bank", brand: "Buddha the Plug", category: "charging", art: "powerbank",
       condition: "new", price: 46000, stock: 25,
       colours: [["Black", "#232427"], ["Stone", "#d8d3c8"]],
       blurb: "About two full phone charges. Fits a jeans pocket." },
 
-    { id: "pb-20k", name: "20,000mAh Power Bank", brand: "Buddha Plug", category: "charging", art: "powerbank",
+    { id: "pb-20k", name: "20,000mAh Power Bank", brand: "Buddha the Plug", category: "charging", art: "powerbank",
       condition: "new", price: 72000, stock: 10,
       colours: [["Graphite", "#3a3c40"], ["White", "#ecebe7"]],
       blurb: "Four phone charges or a top-up for a laptop. For travel and power cuts." },
 
-    { id: "car-mount", name: "Magnetic Car Mount", brand: "Buddha Plug", category: "charging", art: "carmount",
+    { id: "car-mount", name: "Magnetic Car Mount", brand: "Buddha the Plug", category: "charging", art: "carmount",
       condition: "new", price: 35000, stock: 14,
       colours: [["Black", "#1f2022"]],
       blurb: "Clips onto the air vent and holds tight over bumps." },
 
     /* ===== AUDIO ===== */
-    { id: "buds-pro", name: "Buds Pro ANC", brand: "Buddha Plug", category: "audio", art: "buds",
+    { id: "buds-pro", name: "Buds Pro ANC", brand: "Buddha the Plug", category: "audio", art: "buds",
       condition: "new", price: 94000, stock: 16, tag: "Staff pick",
       colours: [["White", "#f2f2ef"], ["Black", "#222326"]],
       blurb: "Noise cancelling for the bus. 7 h per charge, 28 h with the case." },
 
-    { id: "buds-lite", name: "Buds Lite", brand: "Buddha Plug", category: "audio", art: "buds",
+    { id: "buds-lite", name: "Buds Lite", brand: "Buddha the Plug", category: "audio", art: "buds",
       condition: "new", price: 40000, stock: 30,
       colours: [["White", "#f2f2ef"], ["Mint", "#bfe0cf"], ["Black", "#222326"]],
       blurb: "Everyday wireless earbuds with a decent mic for calls." },
 
-    { id: "hp-over", name: "Over-ear Headphones", brand: "Buddha Plug", category: "audio", art: "headphones",
+    { id: "hp-over", name: "Over-ear Headphones", brand: "Buddha the Plug", category: "audio", art: "headphones",
       condition: "new", price: 126000, stock: 7,
       colours: [["Black", "#232427"], ["Cream", "#ece3cf"]],
       blurb: "Folding, padded, 40 h battery. Wired mode for flights." },
 
     /* ===== PROTECTION ===== */
-    { id: "glass-std", name: "Tempered Glass", brand: "Buddha Plug", category: "protection", art: "glass",
+    { id: "glass-std", name: "Tempered Glass", brand: "Buddha the Plug", category: "protection", art: "glass",
       condition: "new", price: 19000, stock: 200,
       colours: [["Clear", "#dfe9ee"]],
       options: [{ label: "iPhone", add: 0 }, { label: "Samsung", add: 0 }, { label: "Pixel", add: 0 }, { label: "Redmi", add: 0 }],
       blurb: "Edge-to-edge 9H glass. Ask us and we'll put it on for you." },
 
-    { id: "glass-privacy", name: "Privacy Glass", brand: "Buddha Plug", category: "protection", art: "glass",
+    { id: "glass-privacy", name: "Privacy Glass", brand: "Buddha the Plug", category: "protection", art: "glass",
       condition: "new", price: 29000, stock: 60,
       colours: [["Tinted", "#4c5257"]],
       options: [{ label: "iPhone", add: 0 }, { label: "Samsung", add: 0 }],
       blurb: "Screen goes dark from the side. For the train and nosy siblings." },
 
     /* ===== WEARABLES ===== */
-    { id: "watch-fit", name: "Fit Watch", brand: "Buddha Plug", category: "wearables", art: "watch",
+    { id: "watch-fit", name: "Fit Watch", brand: "Buddha the Plug", category: "wearables", art: "watch",
       condition: "new", price: 78000, stock: 11,
       colours: [["Black", "#1f2022"], ["Rose", "#e4c2bd"], ["Moss", "#6c7a5c"]],
       blurb: "Steps, heart rate, sleep and notifications. Works with iPhone and Android." }

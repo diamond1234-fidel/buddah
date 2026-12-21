@@ -1,10 +1,10 @@
-# Buddha Plug website
+# Buddha the Plug website
 
 Buy, sell and swap phones, laptops and accessories. A black and white online shop with full-colour product pictures and one accent colour (electric blue, `--pop` at the top of `css/counter.css`).
 
 It's plain HTML, CSS and JavaScript, with nothing to build or install.
 
-Light and dark mode follow each visitor's phone or computer setting automatically. The half-moon button in the header lets them pick Automatic, Light or Dark instead.
+The site opens in light mode. The button in the header lets visitors switch to Dark, or to Automatic (follows their phone or computer setting), and it remembers their choice.
 
 ## See it on your computer
 

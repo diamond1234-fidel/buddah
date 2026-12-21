@@ -986,3 +986,66 @@ body { transition: background-color .5s var(--soft), color .5s var(--soft); }
   .brand__word { font-size: 18px; }
 }
 @media (max-width: 389px) { .brand__word { font-size: 16px; } .brand { gap: 7px; } }
+/* "Buddha the Plug": longest version of the name, sized to fit everywhere */
+.foot__big { font-size: clamp(44px, 10.6vw, 172px); }
+@media (max-width: 640px) {
+  .foot__big { font-size: 10.4vw; }
+  .brand__word { font-size: 17px; }
+}
+@media (max-width: 389px) { .brand__word { font-size: 15px; } }
+@media (max-width: 350px) {
+  .brand__word { font-size: 13.5px; }
+  .brand__mark { height: 28px; }
+  .head__actions { gap: 5px; }
+  .head__actions .iconbtn, .cartbtn { width: 36px; height: 36px; }
+  .cartbtn { padding: 0 3px; }
+}
+/* ==========================================================================
+   Floating Call + WhatsApp buttons
+   ========================================================================== */
+.fab {
+  position: fixed; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  right: max(20px, env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom));
+  transition: opacity .45s var(--soft), transform .6s var(--spring), visibility 0s;
+}
+.fab:not(.is-shown) { opacity: 0; transform: translateY(24px) scale(.9); visibility: hidden; transition: opacity .3s var(--soft), transform .4s var(--spring), visibility 0s .4s; }
+body.is-locked .fab { opacity: 0; transform: translateY(24px) scale(.9); visibility: hidden; pointer-events: none; }
+.fab__btn {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  text-decoration: none; box-shadow: 0 10px 30px -8px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.12);
+  transition: transform .45s var(--spring), box-shadow .45s var(--spring), background-color .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab__btn .ic { width: 23px; height: 23px; }
+.fab__btn--wa { background: var(--pop); color: #fff; width: 60px; height: 60px; }
+.fab__btn--wa .ic { width: 25px; height: 25px; }
+.fab__btn--call { background: var(--ink); color: var(--paper); width: 48px; height: 48px; }
+.fab__btn--call .ic { width: 20px; height: 20px; }
+[data-mode="dark"] .fab__btn--wa { color: #0d0d0e; }
+.fab__btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 16px 36px -10px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.12); }
+.fab__btn:active { transform: scale(.92); transition-duration: .12s; }
+/* soft ring that breathes around the WhatsApp button */
+.fab__btn--wa::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--pop); z-index: -1;
+  animation: fabring 2.8s var(--soft) infinite;
+}
+@keyframes fabring { 0% { transform: scale(1); opacity: .45; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+/* entrance: buttons pop in one after the other */
+.fab.is-shown .fab__btn { animation: fabin .7s var(--spring) both; }
+.fab.is-shown .fab__btn--wa { animation-delay: .08s; }
+@keyframes fabin { from { opacity: 0; transform: translateY(14px) scale(.6); } }
+/* label that slides out on hover (mouse only) */
+.fab__tip {
+  position: absolute; right: calc(100% + 12px); top: 50%; white-space: nowrap; pointer-events: none;
+  padding: 7px 12px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-size: 13px; font-weight: 500; opacity: 0; transform: translate(8px, -50%); transition: opacity .3s var(--soft), transform .45s var(--spring);
+}
+@media (hover: hover) { .fab__btn:hover .fab__tip { opacity: 1; transform: translate(0, -50%); } }
+@media (max-width: 640px) {
+  .fab { right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); gap: 10px; }
+  .fab__btn--wa { width: 56px; height: 56px; }
+  .fab__btn--call { width: 46px; height: 46px; }
+  /* keep toasts clear of the buttons */
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .fab__btn--wa::before { animation: none; } }
