@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Buddha the Plug</title>
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top__brand">
+    <img src="../assets/logo-mark.png" alt="" class="top__logo">
+    <div>
+      <strong>Buddha the Plug</strong>
+      <span>Admin · only on this computer</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Admin sections">
+    <button type="button" role="tab" class="tab" data-tab="products" aria-selected="true">Products</button>
+    <button type="button" role="tab" class="tab" data-tab="value" aria-selected="false">Valuation &amp; repairs</button>
+    <button type="button" role="tab" class="tab" data-tab="shop" aria-selected="false">Shop details</button>
+  </nav>
+  <div class="top__actions">
+    <span class="status" data-status>Checking…</span>
+    <div class="hist" role="group" aria-label="Undo and redo">
+      <button type="button" class="iconbtn" data-undo disabled aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button type="button" class="iconbtn" data-redo disabled aria-label="Redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    </div>
+    <label class="auto" title="Save automatically a few seconds after each change"><input type="checkbox" data-autosave><span class="auto__sw" aria-hidden="true"></span><span>Autosave</span></label>
+    <a class="btn btn--ghost" href="../" target="_blank" rel="noopener">View shop</a>
+    <button type="button" class="btn btn--ink" data-save disabled>Save changes</button>
+  </div>
+</header>
+
+<div class="banner" data-offline hidden>
+  <b>Offline mode.</b> The admin server isn't running, so changes can't be saved straight into the site.
+  Start it with <code>python admin/server.py</code> in the site folder, then reload this page. Until then, "Save changes" downloads
+  <code>data.js</code> for you to put in the <code>js</code> folder, and new photos download for the <code>assets/products</code> folder.
+</div>
+
+<main>
+  <!-- ===== PRODUCTS ===== -->
+  <section class="panel" data-panel="products">
+    <div class="bar">
+      <input type="search" class="input" placeholder="Search products" data-q aria-label="Search products">
+      <select class="input" data-cat aria-label="Category"></select>
+      <button type="button" class="btn btn--ink" data-new>+ Add product</button>
+    </div>
+    <div class="bar bar--filters">
+      <select class="input" data-fstock aria-label="Stock"><option value="">Any stock</option><option value="in">In stock</option><option value="low">Last one (stock 1)</option><option value="out">Sold out</option></select>
+      <select class="input" data-fcond aria-label="Condition"><option value="">New &amp; pre-owned</option><option value="new">New only</option><option value="pre-owned">Pre-owned only</option></select>
+      <select class="input" data-fphoto aria-label="Photos"><option value="">With or without photos</option><option value="no">No photos yet</option><option value="yes">Has photos</option></select>
+      <select class="input" data-sort aria-label="Sort"><option value="">Shop order</option><option value="name">Name A to Z</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="stock">Stock, lowest first</option></select>
+      <button type="button" class="btn btn--ghost" data-export title="Download the product list as a spreadsheet (CSV)">Export CSV</button>
+    </div>
+    <div class="selbar">
+      <label class="selall"><input type="checkbox" data-selall> <span>Select all shown</span></label>
+      <p class="hint" data-count></p>
+    </div>
+    <ul class="list" data-list></ul>
+
+    <!-- bulk actions: shows when products are ticked -->
+    <div class="bulk" data-bulk hidden role="region" aria-label="Bulk actions">
+      <strong data-bulk-n>0 selected</strong>
+      <div class="bulk__btns">
+        <button type="button" class="btn btn--ghost" data-b="price">Change price</button>
+        <button type="button" class="btn btn--ghost" data-b="stock">Set stock</button>
+        <button type="button" class="btn btn--ghost" data-b="soldout">Mark sold out</button>
+        <button type="button" class="btn btn--ghost" data-b="category">Category</button>
+        <button type="button" class="btn btn--ghost" data-b="condition">Condition</button>
+        <button type="button" class="btn btn--ghost" data-b="tag">Sticker</button>
+        <button type="button" class="btn btn--ghost" data-b="top">Move to top</button>
+        <button type="button" class="btn btn--danger" data-b="delete">Delete</button>
+      </div>
+      <button type="button" class="iconbtn" data-b="clear" aria-label="Clear selection" title="Clear selection">✕</button>
+    </div>
+  </section>
+
+  <!-- ===== VALUATION & REPAIRS ===== -->
+  <section class="panel" data-panel="value" hidden>
+    <div class="form card-form" data-value-form>
+      <h2>Sell &amp; swap valuation</h2>
+      <p class="hint">How the estimate works: value for a "Like new", base-storage device + storage extra, × condition %, + or − tick-boxes. Customers always see it as a rough guide.</p>
+
+      <h3>Devices you buy <i>(value in ₦ for a like-new, base-storage one)</i></h3>
+      <input class="input" type="search" placeholder="Find a device" data-vm-q aria-label="Find a device">
+      <div class="vrows" data-vm></div>
+      <button type="button" class="btn btn--ghost" data-vm-add>+ Add device</button>
+
+      <h3>Storage sizes</h3>
+      <div class="vrows" data-vs></div>
+      <button type="button" class="btn btn--ghost" data-vs-add>+ Add storage size</button>
+
+      <h3>Condition levels <i>(% of the value)</i></h3>
+      <div class="vrows" data-vc></div>
+      <button type="button" class="btn btn--ghost" data-vc-add>+ Add level</button>
+
+      <h3>Tick-boxes <i>(+ adds to the value, − takes off)</i></h3>
+      <div class="vrows" data-vx></div>
+      <button type="button" class="btn btn--ghost" data-vx-add>+ Add tick-box</button>
+
+      <h3>Swap bonus</h3>
+      <label class="f" style="max-width:260px"><span>Extra % when swapping instead of cash <i>0 = none</i></span><input class="input" type="number" min="0" max="50" step="1" data-vbonus></label>
+
+      <h2>Repairs</h2>
+      <label class="f" style="max-width:360px"><span>How soon you send a price <i>e.g. the same day, within 2 hours</i></span><input class="input" data-rq></label>
+
+      <h3>Device groups &amp; models <i>(one model per line)</i></h3>
+      <div class="vgroups" data-rg></div>
+      <button type="button" class="btn btn--ghost" data-rg-add>+ Add device group</button>
+
+      <h3>Problems customers can pick</h3>
+      <div class="vrows" data-ri></div>
+      <button type="button" class="btn btn--ghost" data-ri-add>+ Add problem</button>
+    </div>
+  </section>
+
+  <!-- ===== SHOP DETAILS ===== -->
+  <section class="panel" data-panel="shop" hidden>
+    <form class="form" data-shop autocomplete="off">
+      <h2>Contact</h2>
+      <div class="grid2">
+        <label class="f"><span>WhatsApp number <i>digits only, e.g. 2349018371235</i></span><input class="input" name="whatsapp" inputmode="numeric"></label>
+        <label class="f"><span>Phone shown on site</span><input class="input" name="phoneDisplay"></label>
+        <label class="f"><span>Phone for tap-to-call <i>e.g. +2349018371235</i></span><input class="input" name="phoneLink"></label>
+        <label class="f"><span>Email</span><input class="input" name="email" type="email"></label>
+        <label class="f"><span>Instagram <i>without @, empty hides it</i></span><input class="input" name="instagram"></label>
+        <label class="f"><span>TikTok <i>without @, empty hides it</i></span><input class="input" name="tiktok"></label>
+      </div>
+      <h2>Location</h2>
+      <div class="grid2">
+        <label class="f"><span>Address <i>one line per row</i></span><textarea class="input" name="address" rows="3"></textarea></label>
+        <label class="f"><span>Google Maps link</span><input class="input" name="mapsLink"></label>
+        <label class="f"><span>Warranty on pre-owned (months, 0 hides it)</span><input class="input" name="warrantyMonths" type="number" min="0" max="24"></label>
+      </div>
+      <h2>Google &amp; search</h2>
+      <p class="hint">These go into every page for Google. Copy them exactly as they appear on your Google Business Profile. City pages and the business address only appear on the site once City is filled in.</p>
+      <div class="grid2">
+        <label class="f"><span>Business name <i>exactly as on Google</i></span><input class="input" name="businessName"></label>
+        <label class="f"><span>Website address <i>e.g. https://www.buddhatheplug.com</i></span><input class="input" name="siteUrl"></label>
+        <label class="f"><span>Street address</span><input class="input" name="street" placeholder="e.g. 12 Allen Avenue"></label>
+        <label class="f"><span>City / area</span><input class="input" name="city" placeholder="e.g. Ikeja"></label>
+        <label class="f"><span>State</span><input class="input" name="state" placeholder="e.g. Lagos"></label>
+        <label class="f"><span>Google Business Profile link</span><input class="input" name="googleProfile" placeholder="https://maps.app.goo.gl/…"></label>
+        <label class="f f--wide"><span>Google review link <i>from Business Profile → "Ask for reviews"</i></span><input class="input" name="reviewLink" placeholder="https://g.page/r/…/review"></label>
+      </div>
+      <h2>Opening hours</h2>
+      <div class="hours" data-hours></div>
+      <h2>Delivery options</h2>
+      <div data-delivery></div>
+      <button type="button" class="btn btn--ghost" data-add-delivery>+ Add delivery option</button>
+    </form>
+  </section>
+</main>
+
+<!-- ===== BULK EDIT ===== -->
+<dialog class="mini-dlg" data-bdlg aria-labelledby="bd-title">
+  <form class="form" data-bform>
+    <h2 id="bd-title" data-bd-title>Change</h2>
+    <div data-bd-body></div>
+    <p class="hint" data-bd-note></p>
+    <footer class="mini-dlg__foot"><button type="button" class="btn btn--ghost" data-bd-cancel>Cancel</button><button type="submit" class="btn btn--ink" data-bd-ok>Apply</button></footer>
+  </form>
+</dialog>
+
+<!-- ===== COLOUR FROM PHOTO ===== -->
+<dialog class="picker" data-picker aria-labelledby="pk-title">
+  <header class="editor__head">
+    <h2 id="pk-title">Pick the colour from a photo</h2>
+    <button type="button" class="iconbtn" data-pk-close aria-label="Close">✕</button>
+  </header>
+  <div class="picker__body">
+    <div class="picker__stage">
+      <div class="picker__img" data-pk-stage><img data-pk-img alt="Product photo"><i class="picker__dot" data-pk-dot hidden></i></div>
+      <div class="picker__thumbs" data-pk-thumbs></div>
+      <p class="hint">Tap the phone's body (the back or the frame), not a shadow or a shiny reflection. We average a small area around where you tap.</p>
+    </div>
+    <div class="picker__side">
+      <div class="picker__swatch" data-pk-swatch></div>
+      <div class="picker__hex" data-pk-hex>Tap the photo</div>
+      <label class="f"><span>Colour name</span><input class="input" data-pk-name placeholder="e.g. Midnight"></label>
+      <div data-pk-official></div>
+      <div data-pk-sugs></div>
+      <button type="button" class="btn btn--ghost" data-pk-eye hidden>Pick from anywhere on screen</button>
+      <div class="picker__go">
+        <button type="button" class="btn btn--ink" data-pk-add disabled>Add this colour</button>
+        <label class="f"><span>or put it in place of</span><select class="input" data-pk-replace></select></label>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== PRODUCT EDITOR ===== -->
+<dialog class="editor" data-editor aria-labelledby="ed-title">
+  <form class="form" data-form autocomplete="off" novalidate>
+    <header class="editor__head">
+      <h2 id="ed-title" data-ed-title>Edit product</h2>
+      <button type="button" class="iconbtn" data-close aria-label="Close">✕</button>
+    </header>
+
+    <div class="editor__body">
+      <div class="editor__preview" data-preview></div>
+
+      <div class="editor__fields">
+        <h3>Photos</h3>
+        <p class="hint">Real photos replace the drawing. The first photo is the main one. Photos are resized automatically.</p>
+        <div class="photos" data-photos></div>
+        <label class="btn btn--ghost upload">+ Add photos<input type="file" accept="image/*" multiple data-photo-input hidden></label>
+
+        <h3>Basics</h3>
+        <div class="grid2">
+          <label class="f f--wide"><span>Name *</span><input class="input" name="name" required></label>
+          <label class="f"><span>Brand</span><input class="input" name="brand" placeholder="Apple, Samsung, Buddha the Plug…"></label>
+          <label class="f"><span>Category</span><select class="input" name="category"></select></label>
+          <label class="f"><span>Condition</span><select class="input" name="condition"><option value="new">New</option><option value="pre-owned">Pre-owned</option></select></label>
+          <label class="f" data-pre><span>Grade</span><select class="input" name="grade"><option>A</option><option>B</option><option>C</option></select></label>
+          <label class="f" data-pre><span>Battery health %</span><input class="input" name="battery" type="number" min="1" max="100"></label>
+          <label class="f"><span>Price (₦) *</span><input class="input" name="price" type="number" min="0" step="500" required></label>
+          <label class="f"><span>Stock <i>0 = sold out</i></span><input class="input" name="stock" type="number" min="0" step="1"></label>
+          <label class="f"><span>Sticker <i>optional, e.g. New in</i></span><input class="input" name="tag" maxlength="20"></label>
+          <label class="f f--wide"><span>Short specs <i>optional, shown on the card</i></span><input class="input" name="specs" maxlength="60"></label>
+          <label class="f f--wide"><span>Description</span><textarea class="input" name="blurb" rows="3"></textarea></label>
+        </div>
+
+        <h3>Product page details <i>(optional)</i></h3>
+        <div class="grid2">
+          <label class="f f--wide"><span>Specifications <i>one per line, "Label: value", e.g. Display: 6.1-inch OLED</i></span><textarea class="input" name="details" rows="5" placeholder="Display: 6.1-inch OLED&#10;Chip: A15 Bionic&#10;Camera: 12MP dual"></textarea></label>
+          <label class="f f--wide"><span>What's in the box <i>one item per line</i></span><textarea class="input" name="inBox" rows="3" placeholder="iPhone 13&#10;USB-C to Lightning cable&#10;Clear case (free)"></textarea></label>
+        </div>
+
+        <h3>Colours</h3>
+        <p class="hint">Customers pick one of these when ordering.</p>
+        <div data-colours></div>
+        <div class="btnrow">
+          <button type="button" class="btn btn--ghost" data-add-colour>+ Add colour</button>
+          <button type="button" class="btn btn--ghost" data-pick-colour>Pick colour from photo</button>
+        </div>
+
+        <h3>Options <i>(storage, size…)</i></h3>
+        <p class="hint">Extra price is added on top of the base price. Leave empty if there's only one version.</p>
+        <div data-options></div>
+        <button type="button" class="btn btn--ghost" data-add-option>+ Add option</button>
+
+        <h3>Drawing <i>(used when there are no photos)</i></h3>
+        <div class="grid2">
+          <label class="f"><span>Drawing</span><select class="input" name="art"></select></label>
+          <label class="f"><span>Camera style</span><select class="input" name="camera"><option value="">—</option><option>square</option><option>column</option><option>visor</option><option>duo</option><option>single</option><option>pair</option><option>column2</option><option>column4</option></select></label>
+          <label class="f"><span>Laptop type</span><select class="input" name="os"><option value="">—</option><option value="mac">Mac</option><option value="windows">Windows</option></select></label>
+        </div>
+      </div>
+    </div>
+
+    <footer class="editor__foot">
+      <button type="button" class="btn btn--danger" data-delete>Delete product</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+      <button type="submit" class="btn btn--ink">Done</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/art.js"></script>
+<script src="../js/guides-data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
