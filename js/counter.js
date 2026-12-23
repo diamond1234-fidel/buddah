@@ -35,6 +35,17 @@
   const waLink = text =>`https://wa.me/${S.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
   const byId = Object.fromEntries(D.products.map(p => [p.id, p]));
 
+  /* ---------- product pictures: real photos when added in the admin, drawings otherwise ---------- */
+  const hasPhotos = p => Array.isArray(p.photos) && p.photos.length > 0;
+  function media(p, colourHex) {
+    if (hasPhotos(p)) return `<img class="photo" src="${esc(p.photos[0])}" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
+    return Art.render(p, colourHex);
+  }
+  // link that opens straight to one product (for WhatsApp status, DMs, Instagram)
+  // each product's own page (written by admin/build.js): /p/iphone-14-pro
+  const productPath = p => (window.BUDDAH_ROUTES && window.BUDDAH_ROUTES[p.id]) || `/product.html?id=${encodeURIComponent(p.id)}`;
+  const productLink = p => location.origin + productPath(p);
+
   /* ---------- toast ---------- */
   const toastEl = $("[data-toast]");
   let toastTimer;
@@ -131,18 +142,17 @@
      ========================================================================== */
   function renderHero() {
     const stage = $("[data-hero-stage]");
-    const back = byId.ip14pro || D.products[0];
-    const lap = D.products.find(p => p.art === "laptop" && p.os === "mac") || D.products.find(p => p.art === "laptop");
-    const cable = D.products.find(p => p.art === "cable");
-    void cable;
+    // the picture always has a phone and a laptop, even when the shop is empty or only sells chargers
+    const back = byId.ip14pro || D.products.find(p => p.art === "phone") || { name: "Phone", art: "phone", camera: "square" };
+    const lap = D.products.find(p => p.art === "laptop" && p.os === "mac") || D.products.find(p => p.art === "laptop") || { name: "Laptop", art: "laptop", os: "mac" };
     // A fixed 16:9 "scene" inside the stage: a MacBook with two iPhones in front,
     // plus call-outs. Everything is placed in % of the scene, so the composition
     // stays the same on every screen; the stage around it just grows or shrinks.
     stage.innerHTML = `
       <div class="hero__scene">
         <div class="hero__floor"></div>
-        ${lap ? `<div class="hero__item hero__item--c">${Art.render(lap, "#dcdddf")}</div>` : ""}
-        <div class="hero__item hero__item--a">${Art.render(back, back.colours[0][1])}</div>
+        <div class="hero__item hero__item--c">${Art.render(lap, "#dcdddf")}</div>
+        <div class="hero__item hero__item--a">${Art.render(back, ((back.colours || [])[0] || [])[1] || "#4b4257")}</div>
         <div class="hero__item hero__item--b">${Art.render({ name: "Phone" }, "#d9d9d9", "phoneFront")}</div>
         <span class="note note--r note--wide" style="left:72.5%;top:16%"><b>Checked by hand</b><small>A.01</small></span>
         <span class="note note--l note--wide" style="left:15%;top:56%"><b>Wiped clean</b><small>A.02</small></span>
@@ -214,18 +224,19 @@
   /* ==========================================================================
      SHOP
      ========================================================================== */
+  const K = window.BuddahDevices; // js/devices.js
   const CATS = [
-    ["all", "Everything"], ["phones", "Phones"], ["laptops", "Laptops & MacBooks"], ["cases", "Cases & sleeves"], ["charging", "Chargers & power"],
-    ["audio", "Audio"], ["protection", "Screen protection"], ["wearables", "Wearables"]
+    ["all", "Everything"], ...Object.entries({ ...K.KINDS, samsung: "Samsung", google: "Google Pixel" })
   ];
+  const kindName = id => { const n = (CATS.find(c => c[0] === id) || [id, id])[1]; return /^(iPhone|Samsung|Google|MacBook)/.test(n) ? n : n.toLowerCase(); };
   const view = { cat: "all", cond: "all", q: "", sort: "featured" };
 
   function renderTabs() {
     const wrap = $("[data-tabs]");
     wrap.innerHTML = CATS
-      .filter(([id]) => id === "all" || D.products.some(p => p.category === id))
+      .filter(([id]) => id === "all" || D.products.some(p => K.kindOf(p) === id))
       .map(([id, label]) => {
-        const n = id === "all" ? D.products.length : D.products.filter(p => p.category === id).length;
+        const n = id === "all" ? D.products.length : D.products.filter(p => K.kindOf(p) === id).length;
         return `<button class="tab" role="tab" type="button" data-cat="${id}" aria-selected="${id === view.cat}" tabindex="${id === view.cat ? 0 : -1}">${label}<sup>${n}</sup></button>`;
       }).join("");
 
@@ -251,9 +262,9 @@
   function filtered() {
     const q = view.q.trim().toLowerCase();
     let list = D.products.filter(p =>
-      (view.cat === "all" || p.category === view.cat) &&
+      (view.cat === "all" || K.kindOf(p) === view.cat) &&
       (view.cond === "all" || p.condition === view.cond) &&
-      (!q || [p.name, p.brand, p.category, p.blurb, p.specs || "", p.os === "mac" ? "macbook mac apple" : p.os ? "windows pc laptop" : "", ...(p.colours || []).map(c => c[0]), ...(p.options || []).map(o => o.label)]
+      (!q || [p.name, p.brand, p.category, K.KINDS[K.kindOf(p)] || "", p.blurb, p.specs || "", p.os === "mac" ? "macbook mac apple" : p.os ? "windows pc laptop" : "", ...(p.colours || []).map(c => c[0]), ...(p.options || []).map(o => o.label)]
         .join(" ").toLowerCase().includes(q))
     );
     if (view.sort === "low") list = list.slice().sort((a, b) => a.price - b.price);
@@ -275,7 +286,7 @@
       <div class="card__media">
         <button class="card__open" type="button" data-open="${p.id}" aria-label="${esc(p.name)}: see details">
           <div class="card__art">
-            ${Art.render(p)}
+            ${media(p)}
             <span class="card__cond ${pre ? "card__cond--pre" : ""}">${pre ? `Pre-owned · ${esc(p.grade)}` : "New"}</span>
             <span class="card__idx">No. ${no}</span>
             ${out ? `<span class="sticker sticker--out">Sold out</span>` : p.tag ? `<span class="sticker">${esc(p.tag)}</span>` : ""}
@@ -305,7 +316,7 @@
     $("[data-grid]").innerHTML = list.map(cardHTML).join("");
     if (typeof watchCards === "function") watchCards();
     $("[data-empty]").hidden = list.length > 0;
-    const cat = CATS.find(c => c[0] === view.cat)[1].toLowerCase();
+    const cat = kindName(view.cat);
     $("[data-results]").textContent = `${list.length} item${list.length === 1 ? "" : "s"}${view.cat !== "all" ? " in " + cat : ""}${view.q ? ` matching “${view.q}”` : ""}`;
     const ask = $("[data-wa-ask]");
     ask.href = waLink(`Hi Buddha the Plug, do you have ${view.q ? "“" + view.q + "”" : "something I couldn't find on the site"}?`);
@@ -354,13 +365,13 @@
      PRODUCT DIALOG
      ========================================================================== */
   const pd = $("[data-pd]");
-  const pdState = { p: null, colour: 0, option: 0, qty: 1, opener: null };
+  const pdState = { p: null, colour: 0, option: 0, qty: 1, opener: null, photo: 0 };
 
   function openProduct(id, opener) {
     const p = byId[id]; if (!p) return;
-    Object.assign(pdState, { p, colour: 0, option: 0, qty: 1, opener: opener || document.activeElement });
+    Object.assign(pdState, { p, colour: 0, option: 0, qty: 1, photo: 0, opener: opener || document.activeElement });
 
-    $("[data-pd-brand]", pd).textContent = `${p.brand} · ${p.category}`;
+    $("[data-pd-brand]", pd).textContent = `${p.brand} · ${kindName(K.kindOf(p))}`;
     $("[data-pd-name]", pd).textContent = p.name;
     $("[data-pd-blurb]", pd).textContent = p.blurb;
 
@@ -371,6 +382,7 @@
     if (p.condition === "pre-owned" && S.warrantyMonths) badges.push(`<span class="badge">${S.warrantyMonths}-month warranty</span>`);
     $("[data-pd-badges]", pd).innerHTML = badges.join("");
     $("[data-pd-swap]", pd).hidden = !((p.category === "phones" || p.category === "laptops") && p.stock > 0);
+    $("[data-pd-more]", pd).href = productPath(p);
 
     $("[data-pd-colour-wrap]", pd).hidden = p.colours.length < 2;
     $("[data-pd-colours]", pd).innerHTML = p.colours.map((c, i) =>
@@ -390,8 +402,18 @@
     const { p, colour, option, qty } = pdState;
     const c = p.colours[colour];
     const art = $("[data-pd-art]", pd);
-    art.innerHTML = Art.render(p, c[1]);
-    if (!fresh) { art.classList.remove("is-swap"); void art.offsetWidth; art.classList.add("is-swap"); }
+    if (hasPhotos(p)) {
+      // photo gallery: big picture + thumbnails (colour choice doesn't change the photo)
+      const i = Math.min(pdState.photo, p.photos.length - 1);
+      art.classList.add("pd__art--photo");
+      art.innerHTML = `<img class="photo pd__photo" src="${esc(p.photos[i])}" alt="${esc(p.name)}, photo ${i + 1} of ${p.photos.length}">` +
+        (p.photos.length > 1 ? `<div class="pd__thumbs">${p.photos.map((src, k) =>
+          `<button type="button" class="pd__thumb" data-ph="${k}" aria-pressed="${k === i}" aria-label="Photo ${k + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : "");
+    } else {
+      art.classList.remove("pd__art--photo");
+      art.innerHTML = Art.render(p, c[1]);
+      if (!fresh) { art.classList.remove("is-swap"); void art.offsetWidth; art.classList.add("is-swap"); }
+    }
     $("[data-pd-colour-name]", pd).textContent = c[0];
     const unit = p.price + (p.options ? p.options[option].add : 0);
     $("[data-pd-price]", pd).textContent = money(unit * qty);
@@ -405,6 +427,17 @@
       ? `<a href="${waLink(`Hi Buddha the Plug, when will the ${p.name} be back in stock?`)}" target="_blank" rel="noopener">Message us and we'll tell you when it's back</a>`
       : p.stock <= 2 ? `<b class="low">Only ${p.stock} left</b> · we'll hold it once you send the order`
       : `In stock`;
+  }
+
+  /* share one product: phone share sheet where available, otherwise copy the link */
+  async function shareProduct(p) {
+    const url = productLink(p);
+    const text = `${p.name}${p.condition === "pre-owned" ? " (pre-owned)" : ""}, ${money(p.price)} at Buddha the Plug`;
+    try {
+      if (navigator.share) { await navigator.share({ title: p.name, text, url }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); toast("Link copied. Paste it in WhatsApp or Instagram."); }
+    catch (e) { window.prompt("Copy this link:", url); }
   }
 
   /* close the pop-up with an exit animation instead of snapping shut */
@@ -428,6 +461,9 @@
 
   pd.addEventListener("click", e => {
     if (e.target === pd) { closePd(); return; } // backdrop click
+    const ph = e.target.closest("[data-ph]");
+    if (ph) { pdState.photo = +ph.dataset.ph; return updatePd(true); }
+    if (e.target.closest("[data-pd-share]")) return shareProduct(pdState.p);
     const sw = e.target.closest("[data-sw]");
     if (sw) {
       pdState.colour = +sw.dataset.sw;
@@ -490,7 +526,7 @@
     if (line) line.qty += n; else { line = { key, id: p.id, colour, option, qty: n }; cart.push(line); }
     save(); renderCart();
     const btn = $(".cartbtn"); btn.classList.remove("is-bump"); void btn.offsetWidth; btn.classList.add("is-bump");
-    if (navigator.vibrate) navigator.vibrate(8); // a light tap on phones that support it
+    if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(8); // a light tap on phones that support it
     return line;
   }
 
@@ -523,7 +559,7 @@
       const col = p.colours.find(c => c[0] === l.colour) || p.colours[0];
       const opts = [p.colours.length > 1 ? l.colour : null, l.option].filter(Boolean).join(" · ");
       return `<li class="line">
-        <div class="line__art">${Art.render(p, col[1])}</div>
+        <div class="line__art">${media(p, col[1])}</div>
         <div>
           <div class="line__name">${esc(p.name)}</div>
           ${opts ? `<div class="line__opt">${esc(opts)}</div>` : ""}
@@ -723,20 +759,30 @@
       $$("[data-issue]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     });
 
+    // single-choice chip groups (turns on? / how it gets to us)
+    const pick = sel => { const g = $(sel); g.addEventListener("click", e => { const b = e.target.closest("[data-val]"); if (!b) return; $$("[data-val]", g).forEach(x => x.setAttribute("aria-pressed", String(x === b))); }); return () => ($("[aria-pressed=\"true\"]", g) || {}).dataset?.val || ""; };
+    const power = pick("[data-rep-power]"), how = pick("[data-rep-how]");
+
     $("[data-repair]").addEventListener("submit", e => {
       e.preventDefault();
-      const issue = R.issues.find(i => i.id === rep.issue);
+      const issue = R.issues.find(i => i.id === rep.issue) || { label: "Not sure" };
       const name = $("[data-rep-name]").value.trim();
       const detail = $("[data-rep-detail]").value.trim();
+      const area = $("[data-rep-area]").value.trim();
+      const pickup = /pickup/i.test(how());
       const msg = [
         `Hi Buddha the Plug, can I get a price for a repair?`,
         ``,
         `Device: ${rep.model} (${rep.device})`,
         `Problem: ${issue.label}`,
-        detail ? `Details: ${detail}` : null,
+        `Turns on: ${power()}`,
+        $("[data-rep-ours]").checked ? `Bought from you: yes` : null,
+        detail ? `What happened: ${detail}` : null,
+        `Getting it to you: ${how()}`,
+        area ? `Area: ${area}` : null,
         name ? `Name: ${name}` : null,
         ``,
-        `When can I drop it off?`
+        pickup ? `When can you pick it up?` : `When can I drop it off?`
       ].filter(l => l !== null).join("\n");
       openExternal(waLink(msg));
     });
@@ -782,8 +828,12 @@
       value();
     });
     range.addEventListener("input", value);
-    $("[data-ti-box]").addEventListener("change", value);
-    $("[data-ti-batt]").addEventListener("change", value);
+    // tick-boxes come from the admin (Valuation -> Tick-boxes)
+    $("[data-ti-checks]").innerHTML = tiChecks().map((c, i) =>
+      `<label class="toggle"><input type="checkbox" data-ti-check="${i}"><span class="toggle__ui"></span> ${esc(c.label)}</label>`).join("");
+    $("[data-ti-checks]").addEventListener("change", value);
+    const lockG = $("[data-ti-lock]");
+    lockG.addEventListener("click", e => { const b = e.target.closest("[data-val]"); if (!b) return; $$("[data-val]", lockG).forEach(x => x.setAttribute("aria-pressed", String(x === b))); });
 
     $("[data-tradein]").addEventListener("submit", e => {
       e.preventDefault();
@@ -793,10 +843,13 @@
         ``,
         `My device: ${v.model.name} (${v.storage.label} storage)`,
         `Condition: ${v.cond.label}`,
-        `Box & charger: ${$("[data-ti-box]").checked ? "yes" : "no"}`,
-        `Battery under 80%: ${$("[data-ti-batt]").checked ? "yes" : "no"}`,
+        ...v.ticked.map(c => `• ${c.label}`),
+        `Account / network: ${(($("[data-ti-lock] [aria-pressed=\"true\"]") || {}).dataset || {}).val || "Not sure"}`,
+        $("[data-ti-note]").value.trim() ? `Note: ${$("[data-ti-note]").value.trim()}` : null,
+        $("[data-ti-name]").value.trim() ? `Name: ${$("[data-ti-name]").value.trim()}` : null,
+        $("[data-ti-area]").value.trim() ? `Area: ${$("[data-ti-area]").value.trim()}` : null,
         ``
-      ];
+      ].filter(l => l !== null);
       if (ti.mode === "swap" && v.want) {
         lines.push(`I want: ${v.want.name}${v.want.condition === "pre-owned" ? " (pre-owned)" : ""}: ${money(v.want.price)}`);
         lines.push(v.topUp >= 0 ? `Site estimate: I top up about ${money(v.topUp)}` : `Site estimate: you'd pay me about ${money(-v.topUp)}`);
@@ -827,12 +880,19 @@
     const model = T.models[ti.model], storage = T.storage[ti.storage];
     const cond = T.conditions[+$("[data-ti-cond]").value];
     let cash = (model.value + storage.add) * cond.mult;
-    if ($("[data-ti-box]").checked) cash += T.extras.box;
-    if ($("[data-ti-batt]").checked) cash += T.extras.lowBattery;
+    const ticked = tiChecks().filter((c, i) => { const el = $(`[data-ti-check="${i}"]`); return el && el.checked; });
+    ticked.forEach(c => { cash += c.add || 0; });
     cash = round5(cash);
     const swapVal = round5(cash * (1 + (T.swapBonus || 0)));
     const want = byId[ti.want] || null;
-    return { model, storage, cond, cash, swapVal, want, topUp: want ? want.price - swapVal : 0 };
+    return { model, storage, cond, cash, swapVal, want, ticked, topUp: want ? want.price - swapVal : 0 };
+  }
+  // tick-boxes; older data files used { extras: { box, lowBattery } }
+  function tiChecks() {
+    const T = D.tradein;
+    if (Array.isArray(T.checks)) return T.checks;
+    const x = T.extras || {};
+    return [{ id: "box", label: "Original box & charger", add: x.box || 0 }, { id: "battery", label: "Battery health under 80%", add: x.lowBattery || 0 }];
   }
 
   function value() {
@@ -848,7 +908,7 @@
       out.className = "valuer__out valuer__out--swap";
       out.innerHTML = `
         <div class="swapcalc">
-          <div class="swapcalc__art">${Art.render(v.want)}</div>
+          <div class="swapcalc__art">${media(v.want)}</div>
           <dl class="swapcalc__sum">
             <div><dt>${esc(v.want.name)}</dt><dd>${money(v.want.price)}</dd></div>
             <div><dt>Your ${esc(v.model.name)}${bonus ? ` <small>(+${bonus}% swap bonus)</small>` : ""}</dt><dd>− ${money(v.swapVal)}</dd></div>
@@ -859,7 +919,7 @@
           <strong class="valuer__num">${money(Math.abs(v.topUp))}</strong>
         </div>`;
     } else {
-      const max = Math.max(...T.models.map(m => m.value)) + Math.max(...T.storage.map(s => s.add)) + T.extras.box;
+      const max = Math.max(...T.models.map(m => m.value)) + Math.max(...T.storage.map(s => s.add)) + tiChecks().reduce((s, c) => s + Math.max(0, c.add || 0), 0);
       out.className = "valuer__out";
       out.innerHTML = `
         <div class="valuer__col">
@@ -1118,4 +1178,16 @@
   initReveal();
   initSmooth();
   initFab();
+
+  // a shared product link (…/?p=ip13) opens that product straight away
+  // the Bag button on the About / Policies pages links here with ?bag=1
+  if (new URLSearchParams(location.search).get("bag") === "1") setTimeout(openCart, 300);
+  // "Swap your old device for this" on a product page links here with ?swap=ID
+  const swapFor = new URLSearchParams(location.search).get("swap");
+  if (swapFor && byId[swapFor]) setTimeout(() => swapInto(swapFor), 300);
+  const deep = new URLSearchParams(location.search).get("p");
+  if (deep && byId[deep]) {
+    const shop = $("#shop"); if (shop) shop.scrollIntoView({ behavior: "auto" });
+    setTimeout(() => openProduct(deep), 250);
+  }
 })();

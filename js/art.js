@@ -66,6 +66,17 @@
       case "column":
         return `${lens(x + 9, y + 9, 6, ring)}${lens(x + 9, y + 26, 6, ring)}${lens(x + 9, y + 43, 6, ring)}
           <circle cx="${x + 24}" cy="${y + 8}" r="2" fill="#f3e9c6"/>`;
+      case "single":
+        return `${lens(x + 9, y + 9, 6, ring)}<circle cx="${x + 9}" cy="${y + 24}" r="2" fill="#f3e9c6"/>`;
+      case "pair":
+        return `<rect x="${x}" y="${y}" width="17" height="38" rx="8.5" fill="${mod}" stroke="${shade(c, -0.2)}" stroke-width=".8"/>
+          ${lens(x + 8.5, y + 9.5, 5.6, ring)}${lens(x + 8.5, y + 28.5, 5.6, ring)}<circle cx="${x + 25}" cy="${y + 19}" r="2" fill="#f3e9c6"/>`;
+      case "column2":
+        return `${lens(x + 9, y + 9, 6, ring)}${lens(x + 9, y + 26, 6, ring)}
+          <circle cx="${x + 24}" cy="${y + 8}" r="2" fill="#f3e9c6"/>`;
+      case "column4":
+        return `${lens(x + 9, y + 9, 6, ring)}${lens(x + 9, y + 26, 6, ring)}${lens(x + 9, y + 43, 6, ring)}
+          ${lens(x + 26, y + 18, 4.6, ring)}<circle cx="${x + 26}" cy="${y + 34}" r="2" fill="#f3e9c6"/>`;
       case "visor":
         return `<rect x="${x - 8}" y="${y}" width="76" height="20" rx="10" fill="#17181a"/>
           <rect x="${x - 8}" y="${y}" width="76" height="20" rx="10" fill="url(#visorSheen)" opacity=".35"/>

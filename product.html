@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buddha the Plug</title>
+  <meta name="robots" content="noindex, follow">
+  <!-- Old product links (product.html?id=ip13) now live at /p/<name>. This page forwards them. -->
+  <script src="/js/routes.js"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get("id");
+      var r = window.BUDDAH_ROUTES || {};
+      location.replace(r[id] || "/catalog");
+    })();
+  </script>
+</head>
+<body>
+  <p>Moving you to the product… <a href="/catalog">Go to the catalogue</a></p>
+</body>
+</html>
