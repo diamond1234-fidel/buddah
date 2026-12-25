@@ -6,6 +6,8 @@
 (function () {
   "use strict";
   const D = window.BUDDAH, S = D.shop;
+  const typed = S.address.filter(l => l && !/^(shop address line \d|area|city, state)$/i.test(l.trim())); // an address typed in the admin wins
+  const ADDRESS = typed.length ? typed : ["Shop UPH 59, Emporium 6, Everyday Supermarket", "Rumuokwuta Rd, Uniport", "Port Harcourt 500101, Rivers"];
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,7 +65,7 @@
         <div class="foot__brand"><img class="foot__logo logo-img" src="/assets/logo.png" alt="Buddha the Plug logo" width="715" height="1184"></div>
         <div><p class="foot__k">Shop</p><a href="/iphones">iPhones</a><a href="/samsung-phones">Samsung</a><a href="/macbooks">MacBooks</a><a href="/laptops">Laptops</a><a href="/phone-accessories">Accessories</a><a href="/catalog">Full catalogue</a></div>
         <div><p class="foot__k">Help</p><a href="/about">About us</a><a href="/guides">Phone & MacBook guides</a><a href="/compare">Compare devices</a><a href="/sell-or-swap">Sell or swap</a><a href="/policies#delivery">Delivery</a><a href="/policies#returns">Returns</a><a href="/policies#warranty">Warranty</a><a href="/policies#privacy">Privacy</a></div>
-        <div><p class="foot__k">Visit</p><p>${S.address.map(esc).join("<br>")}</p></div>
+        <div><p class="foot__k">Visit</p><p>${ADDRESS.map(esc).join("<br>")}</p></div>
         <div><p class="foot__k">Talk to us</p><a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:${esc(S.phoneLink)}">${esc(S.phoneDisplay)}</a></div>
       </div>
       <div class="foot__big" aria-hidden="true">Buddha the Plug</div>
@@ -86,8 +88,7 @@
   $$("[data-s-wa]").forEach(el => { el.href = wa(el.dataset.sWa); el.target = "_blank"; el.rel = "noopener"; });
   $$("[data-s-tel]").forEach(el => el.href = "tel:" + S.phoneLink);
   $$("[data-s-phone]").forEach(el => el.textContent = S.phoneDisplay);
-  $$("[data-s-address]").forEach(el => el.innerHTML = S.address.map(esc).join(", "));
-  $$("[data-s-email]").forEach(el => { el.textContent = S.email; el.href = "mailto:" + S.email; });
+  $$("[data-s-address]").forEach(el => el.innerHTML = ADDRESS.map(esc).join(", "));
   $$("[data-s-delivery]").forEach(el => el.innerHTML = S.delivery.map(d =>
     `<tr><td>${esc(d.label)}</td><td>${esc(d.note)}</td><td>${d.price ? fmt.format(d.price) : "Free"}</td></tr>`).join(""));
   if (!S.warrantyMonths) $$("[data-if-warranty]").forEach(el => el.hidden = true);

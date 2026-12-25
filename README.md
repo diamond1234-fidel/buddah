@@ -83,7 +83,7 @@ Edit the devices you buy and their values, storage extras, condition levels (% o
 
 ## Before it goes live
 
-**Fill in (admin → Shop details):** address, Google Maps link, opening hours, email, Instagram/TikTok, delivery prices, warranty months.
+**Fill in (admin → Shop details):** opening hours, Instagram/TikTok, delivery prices, warranty months.
 
 **Replace the example products and prices** (admin → Products).
 

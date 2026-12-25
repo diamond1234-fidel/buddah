@@ -1,7 +1,7 @@
 /* ==========================================================================
    BUDDAH: app
    Shop, basket, repair quotes, trade-in valuer. Orders go out as a
-   pre-filled WhatsApp message (or email): no payment taken on the site.
+   pre-filled WhatsApp message : no payment taken on the site.
    ========================================================================== */
 (function () {
   "use strict";
@@ -68,20 +68,34 @@
   /* ==========================================================================
      SHOP DETAILS → PAGE
      ========================================================================== */
+  // the shop's own Google listing: change these three if the shop ever moves (the address is in js/page.js too)
+  const SHOP_PIN = "4.8970541,6.907809", SHOP_CID = "13968776557457788159";
+  const SHOP_ADDRESS = ["Shop UPH 59, Emporium 6, Everyday Supermarket", "Rumuokwuta Rd, Uniport", "Port Harcourt 500101, Rivers"];
+  const typed = S.address.filter(l => l && !/^(shop address line \d|area|city, state)$/i.test(l.trim())); // an address typed in the admin wins
+  const ADDRESS = typed.length ? typed : SHOP_ADDRESS;
+
+  function fillMap() {
+    $$("[data-maps]").forEach(el => el.href = "https://www.google.com/maps?cid=" + SHOP_CID);
+    $$("[data-directions]").forEach(el => el.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(SHOP_PIN));
+    const box = $("[data-map]"), f = document.createElement("iframe");
+    f.src = "https://www.google.com/maps?cid=" + SHOP_CID + "&z=16&output=embed";
+    f.loading = "lazy"; f.title = "Map showing the shop"; f.allowFullscreen = true;
+    box.replaceChildren(f);
+  }
+
   function fillDetails() {
     $$("[data-phone-display]").forEach(el => el.textContent = S.phoneDisplay);
     $$("[data-tel]").forEach(el => el.href = "tel:" + S.phoneLink);
     $$("[data-wa]").forEach(el => el.href = waLink("Hi Buddha the Plug, "));
-    $$("[data-maps]").forEach(el => el.href = S.mapsLink);
+    fillMap();
     $$("[data-warranty]").forEach(el => el.textContent = S.warrantyMonths);
     if (!S.warrantyMonths) $$("[data-warranty-faq]").forEach(el => el.hidden = true);
     $("[data-year]").textContent = new Date().getFullYear();
-    $$("[data-address]").forEach(el => el.innerHTML = S.address.map(esc).join("<br>"));
+    $$("[data-address]").forEach(el => el.innerHTML = ADDRESS.map(esc).join("<br>"));
 
     const social = [];
     if (S.instagram) social.push(`<li><a href="https://instagram.com/${encodeURIComponent(S.instagram)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>@${esc(S.instagram)}</a></li>`);
     if (S.tiktok) social.push(`<li><a href="https://www.tiktok.com/@${encodeURIComponent(S.tiktok)}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-note"/></svg>@${esc(S.tiktok)}</a></li>`);
-    social.push(`<li><a href="mailto:${esc(S.email)}"><svg class="ic"><use href="#i-mail"/></svg>${esc(S.email)}</a></li>`);
     $("[data-social]").innerHTML = social.join("");
 
     const pre = D.products.filter(p => p.category === "phones" && p.brand === "Apple" && p.condition === "pre-owned" && p.stock > 0).map(p => p.price);
@@ -660,7 +674,7 @@
     });
     form.addEventListener("submit", e => e.preventDefault());
 
-    $$("[data-send]").forEach(b => b.addEventListener("click", () => sendOrder(b.dataset.send)));
+    $$("[data-send]").forEach(b => b.addEventListener("click", () => sendOrder()));
   }
 
   function orderRef() {
@@ -669,7 +683,7 @@
     return `BD-${pad(n.getDate())}${pad(n.getMonth() + 1)}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
   }
 
-  function sendOrder(via) {
+  function sendOrder() {
     const form = $("[data-checkout]");
     const name = form.name.value.trim(), addr = form.addr.value.trim(), note = form.note.value.trim();
     const del = deliveryOpt();
@@ -701,15 +715,10 @@
       `Ref: ${ref}`
     ].filter(l => l !== null).join("\n");
 
-    if (via === "mail") {
-      window.location.href = `mailto:${S.email}?subject=${encodeURIComponent("Order " + ref)}&body=${encodeURIComponent(msg)}`;
-      toast("Your email app should open with the order filled in.");
-    } else {
-      openExternal(waLink(msg));
-      toast("WhatsApp opened. Press send and we'll confirm.", {
-        label: "Clear bag", fn: () => { cart = []; save(); renderCart(); }
-      });
-    }
+    openExternal(waLink(msg));
+    toast("WhatsApp opened. Press send and we'll confirm.", {
+      label: "Clear bag", fn: () => { cart = []; save(); renderCart(); }
+    });
   }
 
   /* ==========================================================================
