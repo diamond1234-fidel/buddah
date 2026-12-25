@@ -877,7 +877,7 @@ window.startBuddahAdmin = function (backend) {
   const shopForm = $("[data-shop]");
   function renderShop() {
     const S = data.shop;
-    ["whatsapp", "phoneDisplay", "phoneLink", "email", "instagram", "tiktok", "mapsLink", "warrantyMonths",
+    ["whatsapp", "phoneDisplay", "phoneLink", "instagram", "tiktok", "warrantyMonths",
      "businessName", "siteUrl", "street", "city", "state", "googleProfile", "reviewLink"].forEach(k => shopForm[k].value = S[k] == null ? "" : S[k]);
     shopForm.address.value = (S.address || []).join("\n");
     $("[data-hours]").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => {

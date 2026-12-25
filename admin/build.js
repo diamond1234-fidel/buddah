@@ -50,9 +50,12 @@ const S = D.shop;
 const SITE = String(S.siteUrl || "").replace(/\/+$/, "");
 if (!/^https:\/\//.test(SITE)) throw new Error('Set "siteUrl" in Shop details (e.g. https://www.buddhatheplug.com)');
 const NAME = (S.businessName || "Buddha the Plug").trim();
-const CITY = (S.city || "").trim(), STATE = (S.state || "").trim();
-const PLACE = CITY ? `${CITY}${STATE && STATE.toLowerCase() !== CITY.toLowerCase() ? `, ${STATE}` : ""}` : "";
-const IN = PLACE ? ` in ${PLACE}` : " in Nigeria";
+// the shop's own Google listing; a city typed in admin > Shop details replaces this address
+const SHOP = { street: "Shop UPH 59, Emporium 6, Everyday Supermarket, Rumuokwuta Rd, Uniport", city: "Port Harcourt", state: "Rivers", zip: "500101",
+  geo: { "@type": "GeoCoordinates", latitude: 4.8970541, longitude: 6.907809 }, map: "https://www.google.com/maps?cid=13968776557457788159" };
+const AT = (S.city || "").trim() ? { street: (S.street || "").trim(), city: S.city.trim(), state: (S.state || "").trim(), map: S.googleProfile } : SHOP;
+const CITY = AT.city, PLACE = CITY + (AT.state && AT.state.toLowerCase() !== CITY.toLowerCase() ? ", " + AT.state : "");
+const IN = ` in ${CITY}`;
 const money = V.moneyFmt(S);
 const esc = V.esc;
 const VER = opts.version || new Date().toISOString().replace(/\D/g, "").slice(0, 12);
@@ -67,6 +70,13 @@ const clip = (s, n) => { s = String(s).replace(/\s+/g, " ").trim(); return s.len
 const fitTitle = main => (main + ` | ${NAME}`).length <= 65 ? `${main} | ${NAME}` : clip(main, 65);
 const jsonld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const sameAs = [S.googleProfile, S.instagram && `https://instagram.com/${S.instagram}`, S.tiktok && `https://www.tiktok.com/@${S.tiktok}`].filter(Boolean);
+
+/* the shop itself, on every page. Opening hours stay out until the owner confirms them. */
+const store = { "@context": "https://schema.org", "@type": "ElectronicsStore", "@id": `${SITE}/#store`, name: NAME, url: `${SITE}/`,
+  image: OG, logo: `${SITE}/assets/icon-512.png`, telephone: S.phoneLink, priceRange: "₦₦",
+  address: { "@type": "PostalAddress", ...(AT.street ? { streetAddress: AT.street } : {}), addressLocality: AT.city, ...(AT.state ? { addressRegion: AT.state } : {}), ...(AT.zip ? { postalCode: AT.zip } : {}), addressCountry: "NG" },
+  ...(AT.geo ? { geo: AT.geo } : {}), ...(AT.map ? { hasMap: AT.map } : {}), ...(sameAs.length ? { sameAs } : {}),
+  parentOrganization: { "@type": "Organization", "@id": `${SITE}/#org`, name: NAME } };
 
 /* ---------- shared <head> ---------- */
 function head({ title, description, pathName, image, ld = [], noindex = false, type = "website" }) {
@@ -101,7 +111,7 @@ function head({ title, description, pathName, image, ld = [], noindex = false, t
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="/css/counter.css?v=${VER}">
-  ${ld.map(jsonld).join("\n  ")}
+  ${[...ld, store].map(jsonld).join("\n  ")}
 </head>`;
 }
 const crumbsLd = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -210,7 +220,8 @@ function productPage(p) {
     || built.find(c => c.test(p));
   const crumbs = [["Home", "/"], ...(cat ? [[cat.name, `/${cat.slug}`]] : []), [p.name, route(p)]];
   const cond = isPre ? `pre-owned, grade ${p.grade}${p.battery ? `, battery ${p.battery}%` : ""}` : "brand new, sealed";
-  const title = fitTitle(`${p.name}${isPre ? " (Pre-owned)" : ""} price${IN}: ${money(p.price)}`);
+  const named = `${p.name}${isPre ? " (Pre-owned)" : ""} price`, local = `${named}${IN}: ${money(p.price)}`;
+  const title = fitTitle(local.length <= 65 ? local : `${named}: ${money(p.price)}`); // never cut the price off
   const description = clip(`${out ? "Sold out: " : ""}${p.name}, ${cond}, ${money(p.price)}${IN}. ${p.blurb || ""} Order on WhatsApp, collect or get it delivered, or swap your old device.`, 160);
   const images = V.hasPhotos(p) ? p.photos.map(x => V.abs(x)).map(x => /^https?:/.test(x) ? x : SITE + x) : [];
   const ld = [
@@ -354,7 +365,7 @@ ${scripts(["/js/data.js", "/js/page.js"])}
 /* ---------- homepage: title, description, business info, category links ---------- */
 function patchIndex() {
   let html = read("index.html");
-  const title = clip(`${NAME}: Buy, Sell & Swap iPhones, Samsung & Laptops${CITY ? ` in ${CITY}` : ""}`, 65);
+  const title = fitTitle(`iPhones, Samsung & Laptops${IN}`);
   const description = clip(`New and pre-owned iPhones, Samsung Galaxy, Google Pixel, MacBooks and laptops${IN}, plus chargers, power banks and cases. Every price online. Sell or swap your old phone. Order on WhatsApp.`, 160);
   const ld = [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, name: NAME, alternateName: ["Buddha Plug", "Buddha the Plug"].filter(n => n !== NAME), url: `${SITE}/` },
@@ -362,15 +373,7 @@ function patchIndex() {
       logo: { "@type": "ImageObject", url: `${SITE}/assets/icon-512.png`, width: 512, height: 512 },
       image: OG, telephone: S.phoneLink, ...(sameAs.length ? { sameAs } : {}) }
   ];
-  if (CITY) {
-    const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    ld.push({ "@context": "https://schema.org", "@type": "ElectronicsStore", "@id": `${SITE}/#store`, name: NAME, url: `${SITE}/`,
-      image: OG, logo: `${SITE}/assets/icon-512.png`, telephone: S.phoneLink, priceRange: "₦₦",
-      address: { "@type": "PostalAddress", ...(S.street ? { streetAddress: S.street } : {}), addressLocality: CITY, ...(STATE ? { addressRegion: STATE } : {}), addressCountry: "NG" },
-      openingHoursSpecification: S.hours.map((h, i) => h && { "@type": "OpeningHoursSpecification", dayOfWeek: days[i], opens: h[0], closes: h[1] }).filter(Boolean),
-      ...(S.googleProfile ? { hasMap: S.googleProfile } : {}), ...(sameAs.length ? { sameAs } : {}),
-      parentOrganization: { "@id": `${SITE}/#org` } });
-  }
+  ld.push(store);
   const block = `<!--seo:start (written by admin/build.js, don't edit by hand) -->
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -400,6 +403,7 @@ function patchContentPage(file, pathName) {
   let html = read(file);
   const draft = /class="todo"/.test(html);
   html = html.replace(/\s*<meta name="robots"[^>]*>/, "").replace(/\s*<link rel="canonical"[^>]*>/, "");
+  html = html.replace(/\s*<!--store-->.*(?=\n)/, "").replace("</head>", () => `  <!--store-->${jsonld(store)}\n</head>`);
   html = html.replace(/(<meta name="description"[^>]*>)/, `$1\n  <link rel="canonical" href="${SITE}${pathName}">\n  <meta name="robots" content="${draft ? "noindex, follow" : "index, follow"}">`);
   html = html.replace(/\?v=\w+/g, `?v=${VER}`);
   write(file, html);
@@ -431,7 +435,7 @@ ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastm
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 write("js/data.js", `/* the shop data (from Supabase) */\nwindow.BUDDAH = ${JSON.stringify(D)};\n`);
-return { files, info: { ok: true, guides: guides.urls.length, products: products.length, categories: built.map(c => c.slug), pages: urls.length, city: CITY || null } };
+return { files, info: { ok: true, guides: guides.urls.length, products: products.length, categories: built.map(c => c.slug), pages: urls.length, city: CITY } };
 } // build
 
 module.exports = { build, savedCopy };
