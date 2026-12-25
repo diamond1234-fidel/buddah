@@ -43,15 +43,15 @@
           <span class="brand__word">Buddha the Plug</span>
         </a>
         <nav class="nav" id="nav" aria-label="Main">
-          <a href="${HOME}#shop"><sup>01</sup>Shop</a>
-          <a href="/catalog"${cur("catalog")}><sup>02</sup>Catalogue</a>
-          <a href="/guides"${cur("guides") || (location.pathname.startsWith("/guides") || location.pathname.startsWith("/compare") ? ' class="is-current"' : "")}><sup>03</sup>Guides</a>
-          <a href="/sell-or-swap"${cur("sell-or-swap")}><sup>04</sup>Sell &amp; Swap</a>
-          <a href="/about"${cur("about")}><sup>05</sup>About</a>
+          <a href="${HOME}#shop">Shop</a>
+          <a href="/catalog"${cur("catalog")}>Catalogue</a>
+          <a href="/guides"${cur("guides") || (location.pathname.startsWith("/guides") || location.pathname.startsWith("/compare") ? ' class="is-current"' : "")}>Guides</a>
+          <a href="/sell-or-swap"${cur("sell-or-swap")}>Sell &amp; Swap</a>
+          <a href="/about"${cur("about")}>About</a>
         </nav>
         <div class="head__actions">
           <button class="iconbtn modebtn" type="button" data-mode-btn aria-label="Appearance"><svg class="ic"><use href="#i-sun"/></svg></button>
-          <a class="cartbtn" href="/?bag=1" aria-label="Open bag, ${bagCount} items"><span class="cartbtn__label">Bag</span><span class="cartbtn__count">${bagCount}</span></a>
+          <a class="cartbtn" href="/?bag=1" aria-label="Open bag, ${bagCount} items"><span class="cartbtn__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="cartbtn__count">${bagCount}</span></span><span class="cartbtn__label">Bag</span></a>
           <button class="iconbtn menubtn" type="button" data-menu aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
         </div>
       </div>

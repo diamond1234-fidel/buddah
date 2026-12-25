@@ -80,9 +80,9 @@ window.BUDDAH = {
       "art": "phone",
       "name": "18 pro max",
       "blurb": "",
-      "brand": "iphone",
-      "price": 4000000,
-      "stock": 1,
+      "brand": "Apple",
+      "price": 2500000,
+      "stock": 5,
       "camera": "duo",
       "photos": [
         "https://ohnaejwwlejnobwwjbxh.supabase.co/storage/v1/object/public/product-photos/18-pro-max-my06u7lz76.jpg"
@@ -103,11 +103,11 @@ window.BUDDAH = {
     {
       "id": "iphone-air",
       "art": "phone",
-      "name": "iphone air",
+      "name": "iphone Air",
       "blurb": "",
-      "brand": "apple",
-      "price": 1000000,
-      "stock": 1,
+      "brand": "Apple",
+      "price": 1250000,
+      "stock": 5,
       "camera": "duo",
       "colours": [
         [

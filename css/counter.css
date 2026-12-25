@@ -148,7 +148,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .brand__word { font-size: 21px; font-weight: 600; letter-spacing: -0.05em; }
 .nav { display: flex; gap: 30px; margin-left: auto; }
 .nav a { position: relative; font-size: 14px; text-decoration: none; padding: 6px 0; }
-.nav sup { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-right: 5px; vertical-align: 6px; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--pop); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
 .nav a:hover::after, .nav a.is-current::after { transform: scaleX(1); transform-origin: left; }
 .head__actions { display: flex; gap: 8px; align-items: center; }
@@ -172,6 +171,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hero__title em { font-size: 1.04em; letter-spacing: -0.03em; }
 .hero__side { grid-column: 9 / 13; display: grid; gap: 22px; padding-bottom: .6em; }
 .hero__lede { color: var(--ink-2); font-size: 15.5px; max-width: 30em; }
+.hero__lede span { display: block; margin-top: .7em; }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 
 .hero__art { margin: clamp(32px, 4.5vw, 64px) 0 0; }
@@ -596,7 +596,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .nav.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .3s var(--ease); }
   .nav a { padding: 16px 0; font-size: 26px; letter-spacing: -0.03em; border-bottom: 1px solid var(--line); }
   .nav a::after { display: none; }
-  .nav sup { font-size: 10px; vertical-align: 12px; margin-right: 10px; }
   .head__actions { margin-left: auto; }
 
   .hero__stats { grid-template-columns: 1fr 1fr; }
@@ -1319,3 +1318,11 @@ a.cartbtn { text-decoration: none; color: inherit; }
   #ctOut .cmp__art { aspect-ratio: 1 / .55; }
 }
 @media (prefers-reduced-motion: reduce) { .ct__chips li, .ct__list, #ctOut > *, #ctOut .cmp__card { animation: none; } }
+
+/* ---------- bag button: a bag with the number on its corner ---------- */
+.cartbtn { padding: 0 18px 0 13px; gap: 12px; }
+.cartbtn__icon { position: relative; display: grid; place-items: center; }
+.cartbtn__icon .ic { width: 21px; height: 21px; }
+.cartbtn__count { position: absolute; top: -7px; right: -9px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; line-height: 1; box-shadow: 0 0 0 2px var(--paper); }
+@media (max-width: 640px) { .cartbtn { width: 40px; padding: 0; justify-content: center; } }
+@media (max-width: 350px) { .cartbtn { width: 36px; } }
